@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thien Phu Quach - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #1f2937;
+            --bg-color: #ffffff;
+            --section-bg: #f9fafb;
+            --border-color: #e5e7eb;
+            --accent-color: #3b82f6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Header/About Section */
+        header {
+            margin-top: 60px;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--section-bg);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        /* Education */
+        .education-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-content .date {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        /* Experience */
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 2rem;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .experience-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+                padding: 0.5rem 0;
+            }
+
+            nav li {
+                margin: 0.25rem 0.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .social-links a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Add Project Button */
+        .add-project-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 2rem auto;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-project-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Modal for adding projects */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header/About Section -->
+    <header id="about">
+        <div class="container">
+            <h1>Thien Phu Quach</h1>
+            <p class="tagline">Welcome to my hub, I am Thien Phu Quach and Tech Lover + Gym (+3 years)</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/quachthienphu/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/quachphu" target="_blank">GitHub</a>
+                <a href="https://flowcv.com/resume/scs0tnuhgcap" target="_blank">Resume</a>
+                <a href="https://www.youtube.com/@phuquach6671" target="_blank">YouTube</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-content">
+                <h3>Bachelor of Science in Computer Science</h3>
+                <p><strong>California State University Long Beach</strong></p>
+                <p class="date">Anticipated Graduation: August 2026</p>
+                <ul>
+                    <li>President Honor List (2022 - 2023), Dean List (2024-2025), Computer Science Honor Student</li>
+                    <li><strong>Relevant Coursework:</strong> Data Structure & Algorithm, Object Oriented Programming, Software Engineering, Machine Learning, Deep Learning</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python (3 years)</span>
+                        <span class="skill-tag">C++ (2 years)</span>
+                        <span class="skill-tag">SQL (2 years)</span>
+                        <span class="skill-tag">JavaScript (1 year)</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Swift</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">C#</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">NoSQL</span>
+                        <span class="skill-tag">Neo4j</span>
+                        <span class="skill-tag">Pinecone</span>
+                        <span class="skill-tag">Weaviate</span>
+                        <span class="skill-tag">FAISS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Cloud Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS (ECS, EC2, S3, RDS)</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Google Cloud</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Libraries & Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">RAG Systems</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Software Engineer Intern</h3>
+                <div class="experience-meta">CodeDay | Remote | June 2025 – Present</div>
+                <ul>
+                    <li>Developed a custom website front-end using Next.js, React, and TypeScript, enhancing user experience with a dynamic interface and resulting in a 20% increase in user engagement metrics.</li>
+                    <li>Developed a scalable Node.js application using server-side rendering (SSR) to manage high-traffic sessions, resulting in improved performance and data accuracy for over 100 concurrent users</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Research Intern</h3>
+                <div class="experience-meta">ThinkNeuro | Remote | May 2025 – August 2025</div>
+                <ul>
+                    <li>Researched and developed technologies for Brain-Computer Interfaces (BCIs) and neuroprosthetics, focusing on decoding neural signals with high accuracy for patients with neurological injuries.</li>
+                    <li>Implemented R programming and bibliometric analysis methodologies to analyze large-scale neuroscience datasets, increasing data processing efficiency by 90%.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>AI Research Assistant</h3>
+                <div class="experience-meta">College of Engineering | Long Beach, United States | July 2024 – Present</div>
+                <ul>
+                    <li>Implemented AI applications in radiology, leveraging SOTA deep learning techniques to automate imaging analysis and LLM-driven report generation, reducing manual review time by 50%.</li>
+                    <li>Developed a CNN-based computer vision model for foot X-ray analysis, improving diagnostic accuracy by 80%, training on a 12 GB dataset with 12,000 medical images and fine-tuning state-of-the-art deep learning architectures.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid" id="projects-container">
+                <div class="project-card">
+                    <h3>VoiceBridges</h3>
+                    <p class="tech-stack">Python, PyAutoGUI, Flask, Dain AI, Open AI</p>
+                    <ul>
+                        <li>Built a Python-based assistive technology, enabling voice-controlled navigation for users with disabilities, reducing reliance on traditional input devices by 90% through PyAutoGUI and Flask.</li>
+                        <li>Developed RESTful API endpoints for screen analysis, cursor control, and text input, improving system automation speed by 50%.</li>
+                        <li>Integrated OpenAI's API to provide real-time natural language processing, enhancing command interpretation accuracy by 35%.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>Gaucho Grub</h3>
+                    <p class="tech-stack">Python, OpenCV, React Native, Flask, PostgreSQL, Langchain</p>
+                    <ul>
+                        <li>Implemented a real-time wait time prediction system for UCSB dining halls using YOLOv3 object detection, analyzing live camera feeds to count queue lengths with 92% accuracy, reducing student wait time by an average of 15 minutes per meal.</li>
+                        <li>Implemented a comprehensive RESTful API architecture using Flask that processes 1,000+ daily requests, enabling seamless communication between the frontend mobile application and PostgreSQL database with 98% uptime.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>Generative AI Blog Creator</h3>
+                    <p class="tech-stack">Python, AWS Lambda, API Gateway, Bedrock, S3</p>
+                    <ul>
+                        <li>Architected a serverless generative AI application using AWS services to automatically generate blog content, reducing content creation time by 90% and eliminating infrastructure management costs.</li>
+                        <li>Developed a Lambda function integrating with AWS Bedrock's foundation models (Llama 2) for natural language generation, achieving high-quality 200-word blog outputs with 85% user satisfaction.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>Multi-AI Agent System with LangGraph</h3>
+                    <p class="tech-stack">Python, LangChain, Astra DB, LangGraph, Grok LLM</p>
+                    <ul>
+                        <li>Engineered a sophisticated multi-agent system using LangGraph to orchestrate communication between specialized AI agents, improving query resolution accuracy by 87% compared to single-agent approaches.</li>
+                        <li>Designed and implemented a smart routing algorithm leveraging Grok's Llama 3.1 70B model to intelligently direct user queries to the optimal information source, reducing irrelevant responses by 92%.</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="add-project-btn" onclick="openModal()">Add New Project</button>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <div class="container">
+            <h2>Leadership & Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h3>🏆 Hackathon Winner</h3>
+                    <p>1st Place, USC Hackathon - AI Challenge (October 2024)</p>
+                    <p>Competed among 300 participants</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🥈 Datathon Winner</h3>
+                    <p>2nd Place, Loyola Marymount University Datathon (April 2025)</p>
+                    <p>Competed among 150 participants</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>👔 Vice President</h3>
+                    <p>CSULB Association for Computing Machinery</p>
+                    <p>Leadership - Student Organization Recognition Award</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🚀 Hackathon Lead</h3>
+                    <p>Beach Hacks</p>
+                    <p>CSULB Best Event Of The Year 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Adding Projects -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Add New Project</h2>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label for="techStack">Tech Stack</label>
+                    <input type="text" id="techStack" placeholder="e.g., Python, React, MongoDB" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Description</label>
+                    <textarea id="projectDescription" placeholder="Enter project details, one per line" required></textarea>
+                </div>
+                <button type="submit" class="add-project-btn">Add Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('projectModal');
+        
+        function openModal() {
+            modal.style.display = 'block';
+        }
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.getElementById('projectForm').reset();
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Handle project form submission
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const projectName = document.getElementById('projectName').value;
+            const techStack = document.getElementById('techStack').value;
+            const description = document.getElementById('projectDescription').value;
+            
+            // Create new project card
+            const projectCard = document.createElement('div');
+            projectCard.className = 'project-card';
+            
+            // Parse description into list items
+            const descriptionLines = description.split('\n').filter(line => line.trim());
+            const listItems = descriptionLines.map(line => `<li>${line.trim()}</li>`).join('');
+            
+            projectCard.innerHTML = `
+                <h3>${projectName}</h3>
+                <p class="tech-stack">${techStack}</p>
+                <ul>${listItems}</ul>
+            `;
+            
+            // Add to projects container
+            document.getElementById('projects-container').appendChild(projectCard);
+            
+            // Close modal and reset form
+            closeModal();
+        });
+
+        // Add scroll effect to navigation
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                nav.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
