@@ -1,1768 +1,3394 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Thien Phu Quach | Software Engineer & AI Researcher</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Quach Thien Phu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
       }
-
       :root {
-        --bg-primary: #0a0a0b;
-        --bg-secondary: #111113;
-        --bg-card: #18181b;
-        --bg-card-hover: #1f1f23;
-        --text-primary: #fafafa;
-        --text-secondary: #a1a1aa;
-        --text-muted: #71717a;
-        --accent-primary: #f59e0b;
-        --accent-secondary: #fbbf24;
-        --accent-glow: rgba(245, 158, 11, 0.15);
-        --border-color: #27272a;
-        --gradient-1: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        --gradient-2: linear-gradient(135deg, #18181b 0%, #0a0a0b 100%);
-        --font-display: "Sora", sans-serif;
-        --font-mono: "Space Mono", monospace;
+        --bg: #fff;
+        --bg2: #f7f7f7;
+        --text: #1a1a1a;
+        --muted: #5a5a5a;
+        --faint: #888;
+        --accent: #bf1f2e;
+        --ah: #9e1927;
+        --border: #e0e0e0;
+        --card: #ececec;
+        --font: "Figtree", sans-serif;
+        --max: 860px;
       }
-
       html {
         scroll-behavior: smooth;
       }
-
       body {
-        font-family: var(--font-display);
-        background-color: var(--bg-primary);
-        color: var(--text-primary);
-        line-height: 1.7;
-        overflow-x: hidden;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
       }
-
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
+      a {
+        color: inherit;
+        text-decoration: none;
       }
-
-      ::-webkit-scrollbar-track {
-        background: var(--bg-primary);
+      .site-header {
+        padding: 64px 28px 0;
+        text-align: center;
       }
-
-      ::-webkit-scrollbar-thumb {
-        background: var(--border-color);
-        border-radius: 4px;
+      .site-header h1 {
+        font-size: 2.4rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        max-width: var(--max);
+        margin: 0 auto 32px;
       }
-
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--accent-primary);
-      }
-
-      /* Navigation */
-      nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        padding: 1.25rem 0;
-        background: rgba(10, 10, 11, 0.85);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(39, 39, 42, 0.5);
-        z-index: 1000;
-        transition: all 0.3s ease;
-      }
-
-      nav.scrolled {
-        padding: 0.75rem 0;
-        background: rgba(10, 10, 11, 0.95);
-      }
-
-      .nav-container {
-        max-width: 1400px;
+      .site-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        max-width: var(--max);
         margin: 0 auto;
-        padding: 0 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        padding: 0 28px;
       }
-
-      .nav-logo {
-        font-family: var(--font-mono);
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--accent-primary);
-        text-decoration: none;
-        letter-spacing: -0.5px;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2.5rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--text-secondary);
-        text-decoration: none;
-        font-size: 0.9rem;
+      .site-nav a {
+        padding: 7px 22px;
+        border-radius: 7px;
+        font-size: 0.93rem;
         font-weight: 500;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        transition: all 0.3s ease;
-        position: relative;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--gradient-1);
-        transition: width 0.3s ease;
-      }
-
-      .nav-links a:hover {
-        color: var(--text-primary);
-      }
-
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      /* Mobile Menu */
-      .mobile-menu-btn {
-        display: none;
-        flex-direction: column;
-        gap: 5px;
-        background: none;
-        border: none;
+        color: var(--text);
         cursor: pointer;
-        padding: 5px;
+        transition:
+          background 0.15s,
+          color 0.15s;
       }
-
-      .mobile-menu-btn span {
-        width: 25px;
-        height: 2px;
-        background: var(--text-primary);
-        transition: all 0.3s ease;
+      .site-nav a:hover:not(.active) {
+        background: #f0f0f0;
       }
-
-      /* Hero Section */
-      .hero {
-        min-height: 100vh;
+      .site-nav a.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      hr.div {
+        border: none;
+        border-top: 1px solid var(--border);
+        max-width: var(--max);
+        margin: 40px auto 0;
+      }
+      .sec {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 44px 28px;
+      }
+      .sec-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .sub-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      /* Filter */
+      .ftabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 32px;
+        background: var(--bg2);
+        border-radius: 40px;
+        padding: 7px 12px;
+      }
+      .fb {
+        padding: 6px 20px;
+        border-radius: 20px;
+        border: none;
+        background: transparent;
+        font-family: var(--font);
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .fb:hover {
+        background: #e4e4e4;
+        color: var(--text);
+      }
+      .fb.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      /* Tags */
+      .tag {
+        display: inline-block;
+        font-size: 0.67rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #fff;
+      }
+      .ta {
+        background: #fbbf24;
+      }
+      .tc {
+        background: #3b82f6;
+      }
+      .tcf {
+        background: #10b981;
+      }
+      .ti {
+        background: #8b5cf6;
+      }
+      .tl {
+        background: #ec4899;
+      }
+      .tr {
+        background: #0ea5e9;
+      }
+      /* Icon Buttons */
+      .ibtns {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .ib {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
         display: flex;
         align-items: center;
-        padding: 8rem 2rem 4rem;
-        position: relative;
+        justify-content: center;
+        text-decoration: none;
+        transition:
+          opacity 0.15s,
+          transform 0.1s;
+        flex-shrink: 0;
+      }
+      .ib:hover {
+        opacity: 0.78;
+        transform: scale(1.08);
+      }
+      .ib svg {
+        width: 14px;
+        height: 14px;
+      }
+      .ig {
+        background: #1a1a1a;
+        color: #fff;
+      }
+      .id {
+        background: #003e54;
+        color: #fff;
+      }
+      .iw {
+        background: #0ea5e9;
+        color: #fff;
+      }
+      .ip {
+        background: var(--accent);
+        color: #fff;
+      }
+      .iy {
+        background: #ff0000;
+        color: #fff;
+      }
+      .iv {
+        background: #7c3aed;
+        color: #fff;
+      }
+      .ic {
+        background: #374151;
+        color: #fff;
+      }
+      .ibl {
+        background: #059669;
+        color: #fff;
+      }
+      .iln {
+        background: #0077b5;
+        color: #fff;
+      }
+      .idep {
+        background: #f97316;
+        color: #fff;
+      }
+      /* Institution badges */
+      .inst {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 20px;
+        color: #fff;
+        letter-spacing: 0.04em;
+      }
+      .icsulb {
+        background: #1a1a54;
+      }
+      .icmu {
+        background: #c41230;
+      }
+      .imsr {
+        background: #0078d4;
+      }
+      /* About */
+      .socials {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+      .si {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.81rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .si:hover {
+        opacity: 0.65;
+      }
+      .si svg {
+        width: 30px;
+        height: 30px;
+      }
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 140px);
+        gap: 4px;
+        border-radius: 10px;
         overflow: hidden;
+        margin-bottom: 32px;
       }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 60%;
-        height: 100%;
-        background: radial-gradient(
-          ellipse at 70% 30%,
-          var(--accent-glow) 0%,
-          transparent 60%
-        );
-        pointer-events: none;
+      .ps {
+        background: var(--bg2);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
-
-      .hero-container {
-        max-width: 1400px;
-        margin: 0 auto;
+      .ps:first-child {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .ph {
         width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #bbb;
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-align: center;
+        padding: 8px;
+      }
+      .bio {
+        font-size: 0.94rem;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 680px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .bio strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .bio a {
+        color: var(--accent);
+      }
+      /* News */
+      .fng {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: center;
+        gap: 16px;
+        margin-bottom: 40px;
       }
-
-      .hero-content {
+      @media (max-width: 600px) {
+        .fng {
+          grid-template-columns: 1fr;
+        }
+      }
+      .fnc {
         position: relative;
-        z-index: 2;
-      }
-
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 50px;
-        font-size: 0.85rem;
-        color: var(--text-secondary);
-        margin-bottom: 1.5rem;
-        animation: fadeInUp 0.8s ease forwards;
-        opacity: 0;
-      }
-
-      .hero-badge .dot {
-        width: 8px;
-        height: 8px;
-        background: #22c55e;
-        border-radius: 50%;
-        animation: pulse 2s infinite;
-      }
-
-      .hero-title {
-        font-size: clamp(3rem, 6vw, 5rem);
-        font-weight: 700;
-        line-height: 1.1;
-        margin-bottom: 1.5rem;
-        letter-spacing: -2px;
-        animation: fadeInUp 0.8s ease 0.1s forwards;
-        opacity: 0;
-      }
-
-      .hero-title .highlight {
-        background: var(--gradient-1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .hero-description {
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-        margin-bottom: 2rem;
-        max-width: 500px;
-        animation: fadeInUp 0.8s ease 0.2s forwards;
-        opacity: 0;
-      }
-
-      .hero-cta {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-        animation: fadeInUp 0.8s ease 0.3s forwards;
-        opacity: 0;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 1rem 2rem;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        border: none;
-      }
-
-      .btn-primary {
-        background: var(--gradient-1);
-        color: var(--bg-primary);
-        box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
-      }
-
-      .btn-secondary {
-        background: var(--bg-card);
-        color: var(--text-primary);
-        border: 1px solid var(--border-color);
-      }
-
-      .btn-secondary:hover {
-        background: var(--bg-card-hover);
-        border-color: var(--accent-primary);
-      }
-
-      .hero-image {
-        position: relative;
-        animation: fadeInRight 1s ease 0.4s forwards;
-        opacity: 0;
-      }
-
-      .hero-image-wrapper {
-        position: relative;
-        border-radius: 20px;
+        border-radius: 12px;
         overflow: hidden;
-        aspect-ratio: 3/4;
-        max-width: 450px;
-        margin-left: auto;
+        cursor: pointer;
+        aspect-ratio: 4/3;
+        background: #1a1a1a;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
       }
-
-      .hero-image-wrapper::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 20px;
-        padding: 3px;
-        background: var(--gradient-1);
-        -webkit-mask: linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        z-index: 1;
+      .fnc:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
       }
-
-      .hero-image-wrapper img {
+      .fnph {
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        border-radius: 20px;
-      }
-
-      .hero-image-decoration {
-        position: absolute;
-        top: -20px;
-        right: -20px;
-        width: 150px;
-        height: 150px;
-        border: 2px solid var(--accent-primary);
-        border-radius: 20px;
-        opacity: 0.3;
-        z-index: -1;
-      }
-
-      .hero-stats {
         display: flex;
-        gap: 3rem;
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border-color);
-        animation: fadeInUp 0.8s ease 0.5s forwards;
-        opacity: 0;
-      }
-
-      .stat-item {
-        text-align: left;
-      }
-
-      .stat-number {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: var(--accent-primary);
-        font-family: var(--font-mono);
-      }
-
-      .stat-label {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      /* Section Styles */
-      section {
-        padding: 6rem 2rem;
-        position: relative;
-      }
-
-      .section-container {
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .section-header {
-        margin-bottom: 4rem;
-      }
-
-      .section-label {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 0.5rem;
-      }
-
-      .section-title {
-        font-size: clamp(2rem, 4vw, 3rem);
-        font-weight: 700;
-        letter-spacing: -1px;
-      }
-
-      /* About Section */
-      .about {
-        background: var(--bg-secondary);
-      }
-
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.5fr;
-        gap: 4rem;
         align-items: center;
+        justify-content: center;
+        font-size: 4rem;
       }
-
-      .about-image {
-        position: relative;
-      }
-
-      .about-image-wrapper {
-        border-radius: 16px;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .about-image-wrapper img {
-        width: 100%;
-        height: auto;
-        display: block;
-        filter: grayscale(20%);
-        transition: filter 0.5s ease;
-      }
-
-      .about-image-wrapper:hover img {
-        filter: grayscale(0%);
-      }
-
-      .about-content h3 {
-        font-size: 1.75rem;
-        margin-bottom: 1.5rem;
-        color: var(--text-primary);
-      }
-
-      .about-content p {
-        color: var(--text-secondary);
-        margin-bottom: 1rem;
-        font-size: 1.05rem;
-      }
-
-      .about-details {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border-color);
-      }
-
-      .detail-item {
+      .fno {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.72) 0%,
+          rgba(0, 0, 0, 0.08) 55%,
+          transparent 100%
+        );
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        justify-content: flex-end;
+        padding: 20px;
       }
-
-      .detail-label {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 1px;
+      .fnd {
+        font-size: 0.74rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 3px;
       }
-
-      .detail-value {
-        color: var(--text-primary);
-        font-weight: 500;
+      .fnt {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.3;
       }
-
-      /* Skills Section */
-      .skills-grid {
+      .sgrid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
       }
-
-      .skill-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 16px;
-        padding: 2rem;
-        transition: all 0.4s ease;
-        position: relative;
+      @media (max-width: 680px) {
+        .sgrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 440px) {
+        .sgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sc {
+        border: 1px solid var(--card);
+        border-radius: 10px;
         overflow: hidden;
+        cursor: pointer;
+        transition:
+          box-shadow 0.15s,
+          transform 0.15s;
+        background: var(--bg);
       }
-
-      .skill-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: var(--gradient-1);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.4s ease;
+      .sc:hover {
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
+        transform: translateY(-2px);
       }
-
-      .skill-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--accent-primary);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      }
-
-      .skill-card:hover::before {
-        transform: scaleX(1);
-      }
-
-      .skill-icon {
-        width: 48px;
-        height: 48px;
-        background: var(--accent-glow);
-        border-radius: 12px;
+      .sph {
+        width: 100%;
+        aspect-ratio: 16/9;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 1.5rem;
-        font-size: 1.5rem;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, #f0f0f0, #e4e4e4);
       }
-
-      .skill-card h3 {
-        font-size: 1.25rem;
-        margin-bottom: 1rem;
-        color: var(--text-primary);
+      .sb {
+        padding: 13px 15px 15px;
       }
-
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .skill-tag {
-        padding: 0.4rem 0.8rem;
-        background: var(--bg-secondary);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-        transition: all 0.3s ease;
-      }
-
-      .skill-tag:hover {
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
-      }
-
-      /* Experience Section */
-      .experience {
-        background: var(--bg-secondary);
-      }
-
-      .timeline {
-        position: relative;
-        padding-left: 2rem;
-      }
-
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: linear-gradient(
-          to bottom,
-          var(--accent-primary),
-          var(--border-color)
-        );
-      }
-
-      .timeline-item {
-        position: relative;
-        padding-bottom: 3rem;
-      }
-
-      .timeline-item:last-child {
-        padding-bottom: 0;
-      }
-
-      .timeline-dot {
-        position: absolute;
-        left: -2rem;
-        top: 0;
-        width: 12px;
-        height: 12px;
-        background: var(--accent-primary);
-        border-radius: 50%;
-        transform: translateX(-5px);
-        box-shadow: 0 0 20px var(--accent-primary);
-      }
-
-      .timeline-content {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 16px;
-        padding: 2rem;
-        margin-left: 1rem;
-        transition: all 0.3s ease;
-      }
-
-      .timeline-content:hover {
-        border-color: var(--accent-primary);
-        transform: translateX(5px);
-      }
-
-      .timeline-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-bottom: 1rem;
-      }
-
-      .timeline-title {
-        font-size: 1.25rem;
-        color: var(--text-primary);
-      }
-
-      .timeline-company {
-        color: var(--accent-primary);
-        font-weight: 500;
-      }
-
-      .timeline-date {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        background: var(--bg-secondary);
-        padding: 0.25rem 0.75rem;
-        border-radius: 4px;
-      }
-
-      .timeline-description {
-        color: var(--text-secondary);
-      }
-
-      .timeline-description li {
-        margin-bottom: 0.5rem;
-        padding-left: 1rem;
-        position: relative;
-      }
-
-      .timeline-description li::before {
-        content: "→";
-        position: absolute;
-        left: 0;
-        color: var(--accent-primary);
-      }
-
-      /* Projects Section */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-        gap: 2rem;
-      }
-
-      .project-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 20px;
-        padding: 2.5rem;
-        transition: all 0.4s ease;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .project-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(
-          135deg,
-          var(--accent-glow) 0%,
-          transparent 50%
-        );
-        opacity: 0;
-        transition: opacity 0.4s ease;
-      }
-
-      .project-card:hover {
-        transform: translateY(-8px);
-        border-color: var(--accent-primary);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-      }
-
-      .project-card:hover::before {
-        opacity: 1;
-      }
-
-      .project-card-content {
-        position: relative;
-        z-index: 1;
-      }
-
-      .project-badge {
-        display: inline-block;
-        padding: 0.35rem 0.75rem;
-        background: var(--accent-glow);
-        color: var(--accent-primary);
-        border-radius: 4px;
+      .sdate {
         font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 1rem;
+        color: var(--faint);
+        font-weight: 500;
+        margin: 5px 0 4px;
       }
-
-      .project-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0.75rem;
-        color: var(--text-primary);
+      .stit {
+        font-size: 0.89rem;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.35;
+        margin-bottom: 6px;
       }
-
-      .project-tech {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
-      }
-
-      .project-description {
-        color: var(--text-secondary);
-      }
-
-      .project-description li {
-        margin-bottom: 0.75rem;
-        padding-left: 1.25rem;
-        position: relative;
-      }
-
-      .project-description li::before {
-        content: "▹";
-        position: absolute;
-        left: 0;
-        color: var(--accent-primary);
-      }
-
-      /* Achievements Section */
-      .achievements {
-        background: var(--bg-secondary);
-      }
-
-      .achievements-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .achievement-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 16px;
-        padding: 2rem;
-        text-align: center;
-        transition: all 0.4s ease;
-        position: relative;
+      .sex {
+        font-size: 0.79rem;
+        color: var(--muted);
+        line-height: 1.55;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
         overflow: hidden;
       }
-
-      .achievement-card::before {
-        content: "";
+      /* Projects */
+      .fpg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 40px;
+      }
+      @media (max-width: 680px) {
+        .fpg {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 440px) {
+        .fpg {
+          grid-template-columns: 1fr;
+        }
+      }
+      .fpc {
+        border: 1px solid var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--bg);
+        transition:
+          box-shadow 0.15s,
+          transform 0.15s;
+      }
+      .fpc:hover {
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.09);
+        transform: translateY(-2px);
+      }
+      .fpph {
+        width: 100%;
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        position: relative;
+      }
+      .cbadge {
         position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100px;
-        height: 100px;
-        background: var(--accent-glow);
-        border-radius: 50%;
-        filter: blur(40px);
-        opacity: 0;
-        transition: opacity 0.4s ease;
+        top: 12px;
+        left: 12px;
+        font-size: 0.64rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 20px;
+        color: #fff;
+        z-index: 2;
       }
-
-      .achievement-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--accent-primary);
+      .bpro {
+        background: #22c55e;
       }
-
-      .achievement-card:hover::before {
-        opacity: 1;
+      .bhack {
+        background: #3b82f6;
       }
-
-      .achievement-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        position: relative;
-        z-index: 1;
+      .bres {
+        background: #8b5cf6;
       }
-
-      .achievement-card h3 {
-        font-size: 1.1rem;
-        margin-bottom: 0.5rem;
-        color: var(--text-primary);
-        position: relative;
-        z-index: 1;
+      .boss {
+        background: #ec4899;
       }
-
-      .achievement-card p {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-        position: relative;
-        z-index: 1;
+      .fpb {
+        padding: 15px 17px 17px;
       }
-
-      .achievement-card .highlight {
-        color: var(--accent-primary);
-        font-weight: 600;
+      .fpn {
+        font-size: 0.97rem;
+        font-weight: 800;
+        margin-bottom: 3px;
       }
-
-      /* Clickable Card Styles */
-      a.achievement-card,
-      a.project-card {
-        text-decoration: none;
-        display: block;
+      .fpa {
+        font-size: 0.71rem;
+        font-weight: 700;
+        color: #d97706;
+        margin-bottom: 8px;
+      }
+      .fpd {
+        font-size: 0.81rem;
+        color: var(--muted);
+        line-height: 1.55;
+        margin-bottom: 12px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pgrid2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 560px) {
+        .pgrid2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .pc {
+        border: 1px solid var(--card);
+        border-radius: 10px;
+        padding: 18px;
+        background: var(--bg);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .pc:hover {
+        border-color: #bbb;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+      }
+      .pcat {
+        font-size: 0.66rem;
+        font-weight: 800;
+        color: var(--faint);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 5px;
+      }
+      .pn {
+        font-size: 0.95rem;
+        font-weight: 800;
+        margin-bottom: 3px;
+      }
+      .pa {
+        font-size: 0.71rem;
+        font-weight: 700;
+        color: #d97706;
+        margin-bottom: 7px;
+      }
+      .pd {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+      /* Research */
+      .fpap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 44px;
+      }
+      @media (max-width: 680px) {
+        .fpap {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 440px) {
+        .fpap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .pac {
+        border: 1px solid var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--bg);
+        transition:
+          box-shadow 0.15s,
+          transform 0.15s;
         cursor: pointer;
       }
-
-      .card-link-indicator {
-        display: block;
-        margin-top: 1rem;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--accent-primary);
-        opacity: 0;
-        transform: translateX(-10px);
-        transition: all 0.3s ease;
-        position: relative;
-        z-index: 1;
+      .pac:hover {
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
       }
-
-      a.achievement-card:hover .card-link-indicator,
-      a.project-card:hover .card-link-indicator {
-        opacity: 1;
-        transform: translateX(0);
-      }
-
-      a.project-card {
-        color: inherit;
-      }
-
-      a.project-card:hover {
-        transform: translateY(-8px);
-        border-color: var(--accent-primary);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-      }
-
-      /* Education Section */
-      .education-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 20px;
-        padding: 3rem;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 2rem;
-        align-items: start;
-      }
-
-      .education-icon {
-        width: 80px;
-        height: 80px;
-        background: var(--accent-glow);
-        border-radius: 16px;
+      .pth {
+        width: 100%;
+        aspect-ratio: 4/3;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 2.5rem;
-      }
-
-      .education-content h3 {
-        font-size: 1.5rem;
-        color: var(--text-primary);
-        margin-bottom: 0.5rem;
-      }
-
-      .education-school {
-        font-size: 1.1rem;
-        color: var(--accent-primary);
-        margin-bottom: 0.5rem;
-      }
-
-      .education-date {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
-      }
-
-      .education-details {
-        color: var(--text-secondary);
-      }
-
-      .education-details li {
-        margin-bottom: 0.5rem;
-        padding-left: 1.25rem;
         position: relative;
+        overflow: hidden;
       }
-
-      .education-details li::before {
-        content: "•";
+      .pbadge {
         position: absolute;
-        left: 0;
-        color: var(--accent-primary);
+        top: 10px;
+        right: 10px;
       }
-
-      /* Contact Section */
-      .contact {
-        text-align: center;
-        background: var(--bg-primary);
+      .pbd {
+        padding: 13px 15px 15px;
       }
-
-      .contact-title {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        margin-bottom: 1rem;
+      .ptt {
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.35;
+        margin-bottom: 5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
-
-      .contact-description {
-        color: var(--text-secondary);
-        font-size: 1.2rem;
-        margin-bottom: 3rem;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
+      .ptv {
+        font-size: 0.74rem;
+        color: var(--faint);
+        font-style: italic;
+        margin-bottom: 11px;
       }
-
-      .contact-links {
+      .publist {
         display: flex;
-        justify-content: center;
-        gap: 1rem;
+        flex-direction: column;
+      }
+      .pubitem {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 0 14px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pubitem:last-child {
+        border-bottom: none;
+      }
+      .pubnum {
+        font-size: 0.95rem;
+        font-weight: 900;
+        color: #ccc;
+        text-align: right;
+        padding-top: 2px;
+      }
+      .pubt {
+        font-size: 0.93rem;
+        font-weight: 800;
+        line-height: 1.4;
+        margin-bottom: 5px;
+      }
+      .pubt a {
+        color: var(--text);
+      }
+      .pubt a:hover {
+        color: var(--accent);
+      }
+      .puba {
+        font-size: 0.81rem;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 4px;
+      }
+      .puba strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .pubv {
+        font-size: 0.79rem;
+        font-style: italic;
+        color: var(--faint);
+        margin-bottom: 10px;
+      }
+      .publks {
+        display: flex;
+        gap: 7px;
         flex-wrap: wrap;
+        align-items: center;
+      }
+      .bestbadge {
+        font-size: 0.68rem;
+        font-weight: 800;
+        background: #fef9c3;
+        color: #854d0e;
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+      /* Blog list */
+      .blist {
+        display: flex;
+        flex-direction: column;
+      }
+      .bi {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .bi:hover {
+        opacity: 0.68;
+      }
+      .bi:last-child {
+        border-bottom: none;
+      }
+      .bdate {
+        font-size: 0.77rem;
+        font-weight: 600;
+        color: var(--faint);
+        margin-bottom: 6px;
+      }
+      .btit {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+        line-height: 1.35;
+      }
+      .bex {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.6;
       }
 
-      .contact-link {
+      /* Blog post reader — full dark mode */
+      @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap");
+      #blog-post-view {
+        display: none;
+        background: #161616;
+        min-height: 100vh;
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        overflow-y: auto;
+      }
+      #blog-post-view.open {
+        display: block;
+      }
+      .bp-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 28px 28px 0;
+      }
+      .bp-back {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #666;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.15s;
+      }
+      .bp-back:hover {
+        color: #ccc;
+      }
+      .bp-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #2a2a2a;
+        border: none;
+        cursor: pointer;
+        color: #666;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .bp-close:hover {
+        background: #333;
+        color: #fff;
+      }
+      .bp-hero {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 60px 28px 0;
+      }
+      .bp-title {
+        font-family: "Lora", Georgia, serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.2;
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+      }
+      .bp-meta {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #2a2a2a;
+      }
+      .bp-meta-date {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #555;
+      }
+      .bp-meta-author {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #555;
+      }
+      .bp-meta-dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #444;
+      }
+      .bp-body {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 48px 28px 80px;
+        font-family: "Lora", Georgia, serif;
+      }
+      .bp-body p {
+        font-size: 1.05rem;
+        color: #c8c8c8;
+        line-height: 1.85;
+        margin-bottom: 24px;
+      }
+      .bp-body h2 {
+        font-family: "Lora", Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 48px 0 20px;
+        line-height: 1.3;
+      }
+      .bp-body h3 {
+        font-family: "Lora", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #e0e0e0;
+        margin: 36px 0 14px;
+      }
+      .bp-body blockquote {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 24px;
+        margin: 32px 0;
+      }
+      .bp-body blockquote p {
+        font-style: italic;
+        font-size: 1.1rem;
+        color: #bbb;
+        margin-bottom: 0;
+      }
+      .bp-body code {
+        background: #252525;
+        color: #e88;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        font-family: monospace;
+      }
+      .bp-body pre {
+        background: #1e1e1e;
+        border: 1px solid #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 24px 0;
+        overflow-x: auto;
+      }
+      .bp-body pre code {
+        background: none;
+        padding: 0;
+        color: #d4d4d4;
+        font-size: 0.88rem;
+      }
+      .bp-body ul,
+      .bp-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+      }
+      .bp-body li {
+        font-size: 1.05rem;
+        color: #c8c8c8;
+        line-height: 1.8;
+        margin-bottom: 6px;
+      }
+      .bp-body strong {
+        color: #fff;
+        font-weight: 700;
+      }
+      .bp-body a {
+        color: var(--accent);
+        border-bottom: 1px solid rgba(191, 31, 46, 0.35);
+        transition: border-color 0.15s;
+      }
+      .bp-body a:hover {
+        border-color: var(--accent);
+      }
+      .bp-body hr {
+        border: none;
+        border-top: 1px solid #2a2a2a;
+        margin: 48px 0;
+      }
+      @media (max-width: 600px) {
+        .bp-title {
+          font-size: 1.9rem;
+        }
+        .bp-body p {
+          font-size: 0.97rem;
+        }
+      }
+      /* CV */
+      .cvname {
+        font-size: 1.85rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 3px;
+      }
+      .cvtag {
+        font-size: 0.9rem;
+        font-style: italic;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .cvtag a {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 600;
+      }
+      .cvbio {
+        font-size: 0.89rem;
+        color: var(--text);
+        line-height: 1.75;
+        margin-bottom: 22px;
+      }
+      .cvbio strong {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .cvbio a {
+        color: var(--accent);
+      }
+      .cvcts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 24px;
+        margin-bottom: 36px;
+      }
+      @media (max-width: 520px) {
+        .cvcts {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cvct {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.81rem;
+        color: var(--muted);
+      }
+      .cvct svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        color: #bbb;
+      }
+      .cvct a {
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .cvsec {
+        margin-bottom: 36px;
+      }
+      .cvsect {
+        font-size: 1rem;
+        font-weight: 900;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid var(--text);
+        margin-bottom: 18px;
+        letter-spacing: 0.01em;
+      }
+      .cve {
+        display: grid;
+        grid-template-columns: 148px 1fr;
+        gap: 0 22px;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 520px) {
+        .cve {
+          grid-template-columns: 1fr;
+          gap: 2px 0;
+        }
+      }
+      .cvdate {
+        font-size: 0.77rem;
+        font-weight: 600;
+        color: var(--faint);
+        padding-top: 2px;
+        text-align: right;
+      }
+      @media (max-width: 520px) {
+        .cvdate {
+          text-align: left;
+        }
+      }
+      .cvdeg {
+        font-size: 0.93rem;
+        font-weight: 800;
+      }
+      .cvorg {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .cvrole {
+        font-size: 0.82rem;
+        font-style: italic;
+        color: var(--faint);
+        margin-bottom: 5px;
+      }
+      .cvdesc {
+        font-size: 0.81rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .cvmentor {
+        font-size: 0.77rem;
+        color: var(--faint);
+        margin-bottom: 4px;
+      }
+      .cvmentor a {
+        color: var(--muted);
+      }
+      .cvmentor a:hover {
+        color: var(--accent);
+      }
+      .cvbuls {
+        margin: 5px 0 0;
+        padding-left: 15px;
+      }
+      .cvbuls li {
+        font-size: 0.81rem;
+        color: var(--muted);
+        margin-bottom: 3px;
+        line-height: 1.6;
+      }
+      .cvgpa {
+        font-size: 0.77rem;
+        color: #16a34a;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .awdtag {
+        display: inline-block;
+        font-size: 0.71rem;
+        font-weight: 700;
+        background: #fef3c7;
+        color: #92400e;
+        padding: 2px 9px;
+        border-radius: 20px;
+        margin: 3px 4px 0 0;
+      }
+      .cvrow {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 0 18px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .cvrow:last-child {
+        border-bottom: none;
+      }
+      .cvry {
+        font-size: 0.77rem;
+        font-weight: 700;
+        color: var(--faint);
+        padding-top: 2px;
+      }
+      .cvrn {
+        font-size: 0.89rem;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .cvrs {
+        font-size: 0.79rem;
+        color: var(--muted);
+      }
+      .cvrm {
+        font-size: 0.76rem;
+        color: var(--faint);
+      }
+      .prize {
+        font-weight: 700;
+        color: #d97706;
+      }
+      .cvre {
+        margin-bottom: 36px;
+      }
+      .refg {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      @media (max-width: 520px) {
+        .refg {
+          grid-template-columns: 1fr;
+        }
+      }
+      .refc {
+        border: 1px solid var(--card);
+        border-radius: 8px;
+        padding: 15px;
+      }
+      .refn {
+        font-size: 0.89rem;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .refr {
+        font-size: 0.79rem;
+        color: var(--muted);
+        margin-bottom: 1px;
+      }
+      .refo {
+        font-size: 0.77rem;
+        color: var(--faint);
+      }
+      .cvdl {
         display: inline-flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 1rem 2rem;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        color: var(--text-primary);
+        gap: 7px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.83rem;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 7px;
+        border: none;
+        cursor: pointer;
         text-decoration: none;
-        font-weight: 500;
-        transition: all 0.3s ease;
+        margin-bottom: 28px;
+        transition: background 0.15s;
       }
-
-      .contact-link:hover {
-        border-color: var(--accent-primary);
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      .cvdl:hover {
+        background: var(--ah);
       }
-
-      .contact-link svg {
-        width: 20px;
-        height: 20px;
+      /* Modals */
+      .mo {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
       }
-
-      /* Footer */
-      footer {
-        padding: 2rem;
+      .mo.open {
+        display: flex;
+      }
+      .mb {
+        background: var(--bg);
+        border-radius: 12px;
+        padding: 32px;
+        max-width: 580px;
+        width: 100%;
+        max-height: 82vh;
+        overflow-y: auto;
+        position: relative;
+      }
+      .mc {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        font-size: 1.4rem;
+        cursor: pointer;
+        color: var(--faint);
+        background: none;
+        border: none;
+        font-family: var(--font);
+        line-height: 1;
+      }
+      .mc:hover {
+        color: var(--text);
+      }
+      .nmtit {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .nmbody {
+        font-size: 0.89rem;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 22px;
+      }
+      .nmbody p {
+        margin-bottom: 12px;
+      }
+      .car {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #111;
+        margin-bottom: 10px;
+        aspect-ratio: 16/9;
+      }
+      .ctrack {
+        display: flex;
+        height: 100%;
+        transition: transform 0.35s ease;
+      }
+      .csl {
+        flex: 0 0 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #222, #363636);
+      }
+      .csl span {
+        font-size: 3rem;
+      }
+      .csl p {
+        font-size: 0.78rem;
+        color: #888;
+        font-weight: 600;
         text-align: center;
-        border-top: 1px solid var(--border-color);
+        padding: 0 20px;
       }
-
-      footer p {
-        color: var(--text-muted);
-        font-size: 0.9rem;
+      .csl small {
+        font-size: 0.67rem;
+        color: #555;
       }
-
-      footer span {
-        color: var(--accent-primary);
+      .cbtn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: #fff;
+        font-size: 1.1rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+        transition: background 0.15s;
+        z-index: 2;
       }
-
-      /* Animations */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .cbtn:hover {
+        background: rgba(255, 255, 255, 0.3);
       }
-
-      @keyframes fadeInRight {
-        from {
-          opacity: 0;
-          transform: translateX(50px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
+      .cprev {
+        left: 10px;
       }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.5;
-        }
+      .cnext {
+        right: 10px;
       }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: all 0.8s ease;
+      .cdots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
       }
-
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
+      .cdot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.15s;
       }
-
-      /* Responsive Design */
-      @media (max-width: 1024px) {
-        .hero-container {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-
-        .hero-content {
-          order: 2;
-        }
-
-        .hero-image {
-          order: 1;
-        }
-
-        .hero-image-wrapper {
-          max-width: 350px;
-          margin: 0 auto;
-        }
-
-        .hero-description {
-          margin-left: auto;
-          margin-right: auto;
-        }
-
-        .hero-cta {
-          justify-content: center;
-        }
-
-        .hero-stats {
-          justify-content: center;
-        }
-
-        .about-grid {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-
-        .about-image-wrapper {
-          max-width: 400px;
-          margin: 0 auto;
-        }
-
-        .about-details {
-          justify-items: center;
-        }
+      .cdot.active {
+        background: var(--accent);
       }
-
-      @media (max-width: 768px) {
-        .nav-links {
-          display: none;
-        }
-
-        .mobile-menu-btn {
-          display: flex;
-        }
-
-        .hero {
-          padding: 6rem 1.5rem 3rem;
-        }
-
-        .hero-stats {
-          gap: 2rem;
-        }
-
-        section {
-          padding: 4rem 1.5rem;
-        }
-
-        .projects-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .timeline {
-          padding-left: 1.5rem;
-        }
-
-        .education-card {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-
-        .education-icon {
-          margin: 0 auto;
-        }
+      .rlt {
+        font-size: 0.86rem;
+        font-weight: 700;
+        margin-bottom: 10px;
       }
-
-      @media (max-width: 480px) {
-        .hero-title {
-          font-size: 2.5rem;
+      .rll {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .rli {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.81rem;
+      }
+      .rlicon {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .rllb {
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .rlurl {
+        color: var(--accent);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .rlurl:hover {
+        text-decoration: underline;
+      }
+      /* Paper modal */
+      .pmtit {
+        font-size: 1.1rem;
+        font-weight: 800;
+        line-height: 1.4;
+        margin-bottom: 14px;
+      }
+      .pmmeta {
+        font-size: 0.82rem;
+        margin-bottom: 6px;
+      }
+      .pmmeta strong {
+        font-weight: 700;
+      }
+      .pmabs {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 20px;
+      }
+      .pmbtns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .pmbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border-radius: 7px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: opacity 0.15s;
+        color: #fff;
+      }
+      .pmbtn:hover {
+        opacity: 0.82;
+      }
+      .pmbtn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .bpdf {
+        background: var(--accent);
+      }
+      .bpaper {
+        background: var(--accent);
+      }
+      .bcode {
+        background: #374151;
+      }
+      .bblog {
+        background: #059669;
+      }
+      .bpreview {
+        background: #7c3aed;
+      }
+      .bibrow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+      .biblb {
+        font-size: 0.83rem;
+        font-weight: 700;
+      }
+      .bibbtn {
+        font-size: 0.77rem;
+        font-weight: 700;
+        padding: 4px 14px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        cursor: pointer;
+        background: transparent;
+        font-family: var(--font);
+      }
+      .bibbtn:hover {
+        background: var(--bg2);
+      }
+      .bibcode {
+        margin-top: 10px;
+        background: var(--bg2);
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        color: var(--muted);
+        white-space: pre-wrap;
+        display: none;
+      }
+      .sfooter {
+        text-align: center;
+        padding: 32px 28px;
+        font-size: 0.77rem;
+        color: var(--faint);
+        border-top: 1px solid var(--border);
+        max-width: var(--max);
+        margin: 0 auto;
+      }
+      .le {
+        text-align: center;
+        font-size: 0.74rem;
+        color: var(--faint);
+        margin-top: 18px;
+      }
+      @media (max-width: 580px) {
+        .pgrid {
+          grid-template-columns: repeat(2, 1fr);
         }
-
-        .stat-number {
-          font-size: 2rem;
+        .site-header h1 {
+          font-size: 1.85rem;
         }
-
-        .hero-stats {
-          flex-direction: column;
-          gap: 1.5rem;
-          align-items: center;
-        }
-
-        .contact-links {
-          flex-direction: column;
-          align-items: center;
+        .pubitem {
+          grid-template-columns: 30px 1fr;
+          gap: 0 10px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Navigation -->
-    <nav>
-      <div class="nav-container">
-        <a href="#" class="nav-logo">&lt;PHU QUACH&gt;</a>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#achievements">Achievements</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="mobile-menu-btn" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
+    <div class="site-header"><h1>Quach Thien Phu</h1></div>
+    <nav class="site-nav">
+      <a href="#" class="active" data-page="about">About</a>
+      <a href="#" data-page="news">News</a>
+      <a href="#" data-page="projects">Projects</a>
+      <a href="#" data-page="research">Research</a>
+      <a href="#" data-page="blog">Blog</a>
+      <a href="#" data-page="cv">CV</a>
+    </nav>
+    <hr class="div" />
+
+    <!-- ABOUT -->
+    <div class="page active" id="page-about">
+      <div class="sec">
+        <h2 class="sec-title">My Socials</h2>
+        <div class="socials">
+          <a class="si" href="https://github.com/quachphu" target="_blank"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              /></svg
+            >GitHub</a
+          >
+          <a
+            class="si"
+            href="https://linkedin.com/in/quachthienphu"
+            target="_blank"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
+              /></svg
+            >LinkedIn</a
+          >
+          <a class="si" href="https://devpost.com" target="_blank"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+              /></svg
+            >Devpost</a
+          >
+          <a class="si" href="https://voicebridges.net" target="_blank"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+              <path d="M2 12h20" /></svg
+            >VoiceBridge</a
+          >
+          <a class="si" href="mailto:phu@voicebridges.net"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg
+            >Email</a
+          >
+        </div>
+      </div>
+      <hr class="div" style="margin-top: 0" />
+      <div class="sec">
+        <h2 class="sec-title">About Me</h2>
+        <div class="pgrid" style="margin-bottom: 32px">
+          <div class="ps">
+            <div
+              class="ph"
+              style="background: linear-gradient(135deg, #e8d5c4, #d4a574)"
+            >
+              📸 Add your photo here
+            </div>
+          </div>
+          <div class="ps">
+            <div
+              class="ph"
+              style="background: linear-gradient(135deg, #c8dce8, #8fb8d4)"
+            >
+              📸
+            </div>
+          </div>
+          <div class="ps">
+            <div
+              class="ph"
+              style="background: linear-gradient(135deg, #d4e8c8, #8fc87a)"
+            >
+              📸
+            </div>
+          </div>
+          <div class="ps">
+            <div
+              class="ph"
+              style="background: linear-gradient(135deg, #e8c8d4, #d47aa0)"
+            >
+              📸
+            </div>
+          </div>
+          <div class="ps">
+            <div
+              class="ph"
+              style="background: linear-gradient(135deg, #e4e8c8, #b4c87a)"
+            >
+              📸
+            </div>
+          </div>
+        </div>
+        <p class="bio">
+          I'm a <strong>CS student at Cal State Long Beach</strong> (ML
+          specialization, graduating Dec 2027) and
+          <strong
+            >Co-Founder &amp; COO of
+            <a href="https://voicebridges.net" target="_blank"
+              >VoiceBridge</a
+            ></strong
+          >
+          — an AI voice control and desktop automation startup. Passionate about
+          <strong>agentic AI systems</strong>,
+          <strong>accessibility technology</strong>, and building tools with
+          real social impact. My thesis research extends the
+          <strong>SiriuS multi-agent architecture</strong> on PubMedQA (CGEV). I
+          serve as <strong>ACM Vice President</strong>,
+          <strong>BeachHacks Director</strong>, and
+          <strong>Google SWE Fellows Track Lead</strong> at CSULB. 3× hackathon
+          &amp; datathon winner, including 1st place at the USC AI Challenge.
+          Vietnamese-American, Irvine/LA area, joining
+          <strong>OneHope Inc.</strong> as a Data Engineer Intern (Summer 2026).
+        </p>
+        <p class="le">Last edited on: March 31, 2026</p>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <div class="page" id="page-news">
+      <div class="sec">
+        <h2 class="sec-title">News &amp; Updates</h2>
+        <h3 class="sub-title">Featured Stories</h3>
+        <div class="fng">
+          <div class="fnc" onclick="openNM('usc-win')">
+            <div
+              class="fnph"
+              style="background: linear-gradient(135deg, #2a1a0a, #4a2a0a)"
+            >
+              🏆
+            </div>
+            <div class="fno">
+              <div style="margin-bottom: 6px">
+                <span class="tag ta">Awards</span>
+              </div>
+              <div class="fnd">2025</div>
+              <div class="fnt">1st Place — USC AI Challenge</div>
+            </div>
+          </div>
+          <div class="fnc" onclick="openNM('onehope-intern')">
+            <div
+              class="fnph"
+              style="background: linear-gradient(135deg, #0a1a2a, #0a2a4a)"
+            >
+              🚀
+            </div>
+            <div class="fno">
+              <div style="margin-bottom: 6px">
+                <span class="tag ti">Internship</span>
+              </div>
+              <div class="fnd">Summer 2026</div>
+              <div class="fnt">
+                Joining OneHope Inc. as Data Engineer Intern
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ftabs" id="news-filters">
+          <button class="fb active" data-filter="all">All</button>
+          <button class="fb" data-filter="award">Awards</button>
+          <button class="fb" data-filter="competition">Competition</button>
+          <button class="fb" data-filter="conference">Conference</button>
+          <button class="fb" data-filter="internship">Internship</button>
+          <button class="fb" data-filter="leadership">Leadership</button>
+          <button class="fb" data-filter="research">Research</button>
+        </div>
+        <h3 class="sub-title">All Stories</h3>
+        <div class="sgrid" id="sgrid">
+          <div
+            class="sc"
+            data-category="internship"
+            onclick="openNM('onehope-intern')"
+          >
+            <div class="sph">🚀</div>
+            <div class="sb">
+              <div><span class="tag ti">Internship</span></div>
+              <div class="sdate">Summer 2026</div>
+              <div class="stit">
+                Joining OneHope Inc. as Data Engineer Intern
+              </div>
+              <div class="sex">
+                Secured a Data Engineer internship in Pompano Beach, FL —
+                building data pipelines and analytics infrastructure for a
+                purpose-driven wine brand.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="competition"
+            onclick="openNM('cineai-hack')"
+          >
+            <div class="sph">🎬</div>
+            <div class="sb">
+              <div><span class="tag tc">Competition</span></div>
+              <div class="sdate">March 28, 2026</div>
+              <div class="stit">
+                Built CineAI / AuraDirector at Glitch @ UCLA
+              </div>
+              <div class="sex">
+                Gemini API Hackathon — cinematic teaser video generator with
+                Gemini 3.1, Veo 3.1, and Lyria RealTime. Two major pivots in 24
+                hours.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="competition"
+            onclick="openNM('crisisline-hack')"
+          >
+            <div class="sph">📞</div>
+            <div class="sb">
+              <div><span class="tag tc">Competition</span></div>
+              <div class="sdate">Early 2026</div>
+              <div class="stit">CrisisLine AI at UCI Hackathon</div>
+              <div class="sex">
+                Real-time AI overflow for the 988 crisis lifeline with Khoi and
+                Syn Nguyen — Twilio, AssemblyAI, GPT-4o, ElevenLabs.
+              </div>
+            </div>
+          </div>
+          <div class="sc" data-category="award" onclick="openNM('usc-win')">
+            <div class="sph">🏆</div>
+            <div class="sb">
+              <div><span class="tag ta">Awards</span></div>
+              <div class="sdate">2025</div>
+              <div class="stit">
+                1st Place — USC AI Challenge with VoiceBridges
+              </div>
+              <div class="sex">
+                VoiceBridges won 1st place at the USC AI Challenge. One of three
+                hackathon &amp; datathon wins.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="award"
+            onclick="openNM('lmu-datathon')"
+          >
+            <div class="sph">🥈</div>
+            <div class="sb">
+              <div><span class="tag ta">Awards</span></div>
+              <div class="sdate">2025</div>
+              <div class="stit">2nd Place — LMU Datathon</div>
+              <div class="sex">
+                2nd place at the LMU Datathon — one of three competition wins in
+                2024–2025.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="competition"
+            onclick="openNM('neuroflow-hack')"
+          >
+            <div class="sph">🧠</div>
+            <div class="sb">
+              <div><span class="tag tc">Competition</span></div>
+              <div class="sdate">2025</div>
+              <div class="stit">Built NeuroFlow at BeachHacks</div>
+              <div class="sex">
+                Multi-agent study companion with Anish Kancherla using Fetch.ai
+                uAgents — adaptive quizzes, real-time difficulty adjustment.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="research"
+            onclick="openNM('cgev-thesis')"
+          >
+            <div class="sph">📄</div>
+            <div class="sb">
+              <div><span class="tag tr">Research</span></div>
+              <div class="sdate">2025–2026</div>
+              <div class="stit">CGEV Thesis: Extending SiriuS on PubMedQA</div>
+              <div class="sex">
+                Multi-agent LLM pipeline on 500 PubMedQA questions. Phase 2–5
+                complete, BioASQ expansion in progress.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="leadership"
+            onclick="openNM('voicebridge-startup')"
+          >
+            <div class="sph">🎙️</div>
+            <div class="sb">
+              <div><span class="tag tl">Leadership</span></div>
+              <div class="sdate">2024–Present</div>
+              <div class="stit">Co-Founder &amp; COO of VoiceBridge</div>
+              <div class="sex">
+                Leading strategy and operations at VoiceBridge. Sunstone
+                Innovation Challenge 2026 — mentorship from Jim Cooper and Wade
+                Martin.
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc"
+            data-category="leadership"
+            onclick="openNM('acm-leadership')"
+          >
+            <div class="sph">👥</div>
+            <div class="sb">
+              <div><span class="tag tl">Leadership</span></div>
+              <div class="sdate">2024–Present</div>
+              <div class="stit">
+                ACM VP, BeachHacks Director &amp; Google Fellows Lead
+              </div>
+              <div class="sex">
+                ACM Vice President, BeachHacks director for 200+ attendees, and
+                Google SWE Fellows Track Lead at CSULB.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="page" id="page-projects">
+      <div class="sec">
+        <h2 class="sec-title">Projects</h2>
+        <h3 class="sub-title">Featured Projects</h3>
+        <div class="fpg">
+          <div class="fpc">
+            <div
+              class="fpph"
+              style="background: linear-gradient(145deg, #e0f2fe, #bae6fd)"
+            >
+              <span class="cbadge bpro">Professional</span>🎙️
+            </div>
+            <div class="fpb">
+              <div class="fpn">VoiceBridge</div>
+              <div class="fpa">🏆 1st Place Overall · USC AI Challenge</div>
+              <div class="fpd">
+                AI voice control and desktop automation startup. Hands-free PC
+                control through natural language — built for accessibility and
+                power users.
+              </div>
+              <div class="ibtns">
+                <a
+                  class="ib iw"
+                  href="https://voicebridges.net"
+                  target="_blank"
+                  title="Website"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+                    <path d="M2 12h20" /></svg
+                ></a>
+                <a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="GitHub"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+                <a
+                  class="ib iln"
+                  href="https://linkedin.com/in/quachthienphu"
+                  target="_blank"
+                  title="LinkedIn"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="fpc">
+            <div
+              class="fpph"
+              style="background: linear-gradient(145deg, #fce7f3, #fbcfe8)"
+            >
+              <span class="cbadge bhack">Hackathon</span>🎬
+            </div>
+            <div class="fpb">
+              <div class="fpn">CineAI / AuraDirector</div>
+              <div class="fpa">🌐 Glitch @ UCLA · Gemini API</div>
+              <div class="fpd">
+                Cinematic teaser video generator — type a concept, get a full AI
+                trailer with Veo 3.1 visuals and Lyria RealTime music via Vertex
+                AI.
+              </div>
+              <div class="ibtns">
+                <a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="GitHub"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+                <a
+                  class="ib id"
+                  href="https://devpost.com"
+                  target="_blank"
+                  title="Devpost"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="fpc">
+            <div
+              class="fpph"
+              style="background: linear-gradient(145deg, #ede9fe, #ddd6fe)"
+            >
+              <span class="cbadge bhack">Hackathon</span>🧠
+            </div>
+            <div class="fpb">
+              <div class="fpn">NeuroFlow</div>
+              <div class="fpa">🎯 BeachHacks · Fetch.ai Track Winner</div>
+              <div class="fpd">
+                Multi-agent AI study companion using Fetch.ai uAgents — progress
+                tracking, adaptive quiz generation, real-time difficulty
+                adjustment.
+              </div>
+              <div class="ibtns">
+                <a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="GitHub"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+                <a
+                  class="ib id"
+                  href="https://devpost.com"
+                  target="_blank"
+                  title="Devpost"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ftabs" id="proj-filters">
+          <button class="fb active" data-filter="all">All</button>
+          <button class="fb" data-filter="hackathon">Hackathons</button>
+          <button class="fb" data-filter="professional">Professional</button>
+          <button class="fb" data-filter="research">Research</button>
+          <button class="fb" data-filter="coursework">Coursework</button>
+        </div>
+        <h3 class="sub-title" style="margin-top: 6px">All Projects</h3>
+        <div class="pgrid2" id="pgrid2">
+          <div class="pc" data-category="professional">
+            <div class="pcat">Professional · Startup</div>
+            <div class="pn">VoiceBridge</div>
+            <div class="pa">🏆 1st Place · USC AI Challenge</div>
+            <div class="pd">
+              AI voice control and desktop automation. Co-founded with Bryan
+              Tineo. Sunstone Innovation Challenge 2026 competitor.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib iw"
+                href="https://voicebridges.net"
+                target="_blank"
+                title="Website"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+                  <path d="M2 12h20" /></svg></a
+              ><a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="hackathon">
+            <div class="pcat">Hackathon · Glitch @ UCLA 2026</div>
+            <div class="pn">CineAI / AuraDirector</div>
+            <div class="pd">
+              Cinematic video generation — Gemini 3.1, Veo 3.1, Lyria RealTime,
+              Vertex AI. Two pivots in 24 hrs.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg></a
+              ><a
+                class="ib id"
+                href="https://devpost.com"
+                target="_blank"
+                title="Devpost"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="hackathon">
+            <div class="pcat">Hackathon · BeachHacks 2025</div>
+            <div class="pn">NeuroFlow</div>
+            <div class="pa">🎯 Fetch.ai Track Winner</div>
+            <div class="pd">
+              Multi-agent study companion using Fetch.ai uAgents. Built with
+              Anish Kancherla.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg></a
+              ><a
+                class="ib id"
+                href="https://devpost.com"
+                target="_blank"
+                title="Devpost"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="hackathon">
+            <div class="pcat">Hackathon · UCI 2026</div>
+            <div class="pn">CrisisLine AI</div>
+            <div class="pd">
+              988 crisis lifeline AI overflow — Twilio, AssemblyAI, GPT-4o,
+              ElevenLabs, FastAPI. With Khoi &amp; Syn Nguyen.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg></a
+              ><a
+                class="ib id"
+                href="https://devpost.com"
+                target="_blank"
+                title="Devpost"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="research">
+            <div class="pcat">Research · CGEV Thesis · CSULB</div>
+            <div class="pn">SiriuS Extension (CGEV)</div>
+            <div class="pd">
+              Extending arXiv:2502.04780 to biomedical QA on PubMedQA. Phase 2–5
+              complete, BioASQ expansion in progress.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ip"
+                href="https://arxiv.org/abs/2502.04780"
+                target="_blank"
+                title="Paper"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" /></svg></a
+              ><a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="research">
+            <div class="pcat">Research · CSULB</div>
+            <div class="pn">CNN Medical Imaging</div>
+            <div class="pa">📈 +80% Diagnostic Accuracy</div>
+            <div class="pd">
+              CNN for medical imaging — 80% accuracy gain via transfer learning
+              on ResNet50/EfficientNet.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="coursework">
+            <div class="pcat">Open Source · Dagster</div>
+            <div class="pn">Dagster OSS Contribution</div>
+            <div class="pd">
+              Fixed issue #31937 — default_factory bug in Components. PR #32701
+              merged.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/dagster-io/dagster/pull/32701"
+                target="_blank"
+                title="PR #32701"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg></a
+              ><a
+                class="ib iw"
+                href="https://dagster.io"
+                target="_blank"
+                title="Dagster"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+                  <path d="M2 12h20" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="pc" data-category="research">
+            <div class="pcat">Research Internship · ThinkNeuro</div>
+            <div class="pn">BCI Research</div>
+            <div class="pd">
+              EEG motor imagery classification for BCI intent decoding —
+              bandpass filtering, ICA, CSP pipelines.
+            </div>
+            <div class="ibtns">
+              <a
+                class="ib ig"
+                href="https://github.com/quachphu"
+                target="_blank"
+                title="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <p class="le">Last edited on: March 31, 2026</p>
+      </div>
+    </div>
+
+    <!-- RESEARCH -->
+    <div class="page" id="page-research">
+      <div class="sec">
+        <h2 class="sec-title">Publications</h2>
+        <h3 class="sub-title">Featured Papers</h3>
+        <div class="fpap">
+          <div class="pac" onclick="openPM('cgev')">
+            <div
+              class="pth"
+              style="background: linear-gradient(145deg, #e0f2fe, #bae6fd)"
+            >
+              <span class="pbadge"><span class="inst icsulb">CSULB</span></span
+              >📄
+            </div>
+            <div class="pbd">
+              <div class="ptt">
+                Extending SiriuS: Multi-Agent LLM Orchestration for Biomedical
+                QA
+              </div>
+              <div class="ptv">CGEV Thesis · In Progress 2026</div>
+              <div class="ibtns">
+                <a
+                  class="ib ip"
+                  href="https://arxiv.org/abs/2502.04780"
+                  target="_blank"
+                  title="Base Paper"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
+                    <polyline points="14 2 14 8 20 8" /></svg></a
+                ><a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="Code"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="pac" onclick="openPM('cnn')">
+            <div
+              class="pth"
+              style="background: linear-gradient(145deg, #d1fae5, #a7f3d0)"
+            >
+              <span class="pbadge"><span class="inst icsulb">CSULB</span></span
+              >🔬
+            </div>
+            <div class="pbd">
+              <div class="ptt">
+                CNN-Based Medical Imaging Diagnostics: Transfer Learning for
+                Enhanced Accuracy
+              </div>
+              <div class="ptv">CSULB Undergraduate Research · 2023–2024</div>
+              <div class="ibtns">
+                <a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="Code"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="pac" onclick="openPM('voicebridge-paper')">
+            <div
+              class="pth"
+              style="background: linear-gradient(145deg, #ede9fe, #ddd6fe)"
+            >
+              <span class="pbadge"><span class="inst icsulb">CSULB</span></span
+              >🎙️
+            </div>
+            <div class="pbd">
+              <div class="ptt">
+                VoiceBridge: Accessible AI Voice Control for Desktop Automation
+              </div>
+              <div class="ptv">USC AI Challenge Presentation · 2025</div>
+              <div class="ibtns">
+                <a
+                  class="ib iw"
+                  href="https://voicebridges.net"
+                  target="_blank"
+                  title="Website"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+                    <path d="M2 12h20" /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3 class="sub-title">All Publications</h3>
+        <div class="publist">
+          <div class="pubitem">
+            <div class="pubnum">T1</div>
+            <div>
+              <div class="pubt">
+                <a href="https://arxiv.org/abs/2502.04780" target="_blank"
+                  >Extending SiriuS: Multi-Agent LLM Orchestration for
+                  Biomedical Question Answering</a
+                >
+              </div>
+              <div class="puba"><strong>Quach Thien Phu</strong></div>
+              <div class="pubv">
+                CGEV Undergraduate Thesis, Cal State Long Beach. In progress,
+                2025–2026.
+              </div>
+              <div class="publks">
+                <a
+                  class="ib ip"
+                  href="https://arxiv.org/abs/2502.04780"
+                  target="_blank"
+                  title="Base Paper"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
+                    <polyline points="14 2 14 8 20 8" /></svg></a
+                ><a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="Code"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="pubitem">
+            <div class="pubnum">R1</div>
+            <div>
+              <div class="pubt">
+                CNN-Based Medical Imaging Diagnostics: Transfer Learning for
+                Enhanced Accuracy
+              </div>
+              <div class="puba">
+                <strong>Quach Thien Phu</strong>, CSULB ML Research Group
+              </div>
+              <div class="pubv">CSULB Undergraduate Research, 2023–2024.</div>
+              <div class="publks">
+                <a
+                  class="ib ig"
+                  href="https://github.com/quachphu"
+                  target="_blank"
+                  title="Code"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="le">Last edited on: March 31, 2026</p>
+      </div>
+    </div>
+
+    <!-- BLOG LIST -->
+    <div class="page" id="page-blog">
+      <div class="sec">
+        <h2 class="sec-title">Blog</h2>
+        <div class="blist">
+          <div class="bi" onclick="openPost('cineai')">
+            <div class="bdate">March 28, 2026</div>
+            <div class="btit">
+              Building CineAI at Glitch @ UCLA: From Pivot Hell to Cinematic AI
+            </div>
+            <div class="bex">
+              We started with a desktop assistant, pivoted to dementia therapy
+              AI, and ended up building a cinematic teaser generator with Gemini
+              3.1 and Veo 3.1 — all in 24 hours at the Gemini API Hackathon.
+            </div>
+          </div>
+          <div class="bi" onclick="openPost('cgev')">
+            <div class="bdate">February 2026</div>
+            <div class="btit">
+              What I Learned Running the CGEV Pipeline on PubMedQA
+            </div>
+            <div class="bex">
+              Six months into my CGEV thesis — a frank breakdown of what worked,
+              what didn't (catastrophic forgetting is real), and why BioASQ
+              might fix our dataset ceiling problem.
+            </div>
+          </div>
+          <div class="bi" onclick="openPost('voicebridge')">
+            <div class="bdate">January 2026</div>
+            <div class="btit">
+              On Building VoiceBridge: Accessibility Tech as a Business
+            </div>
+            <div class="bex">
+              VoiceBridge started as a hackathon project. Now it's a startup
+              with a business plan, financial models, and mentors. Reflecting on
+              the journey from USC AI Challenge win to Sunstone pitch.
+            </div>
+          </div>
+        </div>
+        <p class="le">Last edited on: March 31, 2026</p>
+      </div>
+    </div>
+
+    <!-- BLOG POST READER (full-screen dark view) -->
+    <div id="blog-post-view">
+      <div class="bp-topbar">
+        <div class="bp-back" onclick="closePost()">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Back to Blog
+        </div>
+        <button class="bp-close" onclick="closePost()">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="dot"></span>
-            Open to opportunities
-          </div>
-          <h1 class="hero-title">
-            Hi, I'm <span class="highlight">Phu</span><br />
-            Software Engineer<br />
-            & AI Researcher
-          </h1>
-          <p class="hero-description">
-            Building intelligent systems that matter. Currently at CodeDay,
-            previously researching AI applications in medical imaging at CSULB.
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Get in Touch</a>
-            <a
-              href="https://flowcv.com/resume/scs0tnuhgcap"
-              target="_blank"
-              class="btn btn-secondary"
-              >View Resume</a
-            >
-          </div>
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-number">3+</div>
-              <div class="stat-label">Years Experience</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">10+</div>
-              <div class="stat-label">Projects Built</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">2</div>
-              <div class="stat-label">Hackathon Wins</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-image">
-          <div class="hero-image-wrapper">
-            <img src="IMG_0111.jpg" alt="Thien Phu Quach" />
-          </div>
-          <div class="hero-image-decoration"></div>
+      <div class="bp-hero">
+        <div class="bp-title" id="bp-title"></div>
+        <div class="bp-meta">
+          <span class="bp-meta-date" id="bp-date"></span>
+          <div class="bp-meta-dot"></div>
+          <span class="bp-meta-author">Quach Thien Phu</span>
         </div>
       </div>
-    </section>
+      <div class="bp-body" id="bp-body"></div>
+    </div>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-      <div class="section-container">
-        <div class="about-grid reveal">
-          <div class="about-image">
-            <div class="about-image-wrapper">
-              <img src="cultivate&amplify-1224.JPG" alt="Phu at CSULB" />
-            </div>
-          </div>
-          <div class="about-content">
-            <div class="section-header">
-              <p class="section-label">// About Me</p>
-              <h2 class="section-title">
-                Passionate about building impactful technology
-              </h2>
-            </div>
-            <p>
-              I'm a Computer Science student at California State University Long
-              Beach, where I serve as Vice President of ACM, Beach Hack Director and lead the Google
-              Software Engineering Fellows program. My journey in tech is driven
-              by a desire to create solutions that make a real difference.
-            </p>
-            <p>
-              From developing assistive technology for users with disabilities
-              to building AI systems that improve medical diagnostics, I'm
-              constantly exploring the intersection of software engineering and
-              artificial intelligence.
-            </p>
-            <div class="about-details">
-              <div class="detail-item">
-                <span class="detail-label">Location</span>
-                <span class="detail-value">Long Beach, CA</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">University</span>
-                <span class="detail-value">CSULB</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Focus</span>
-                <span class="detail-value">AI & ML</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Graduation</span>
-                <span class="detail-value">May 2027</span>
-              </div>
-            </div>
-          </div>
+    <!-- CV — exact matheus.wiki format -->
+    <div class="page" id="page-cv">
+      <div class="sec">
+        <div class="cvname">Quach Thien Phu</div>
+        <div class="cvtag">
+          B.S. CS (ML) ·
+          <a href="https://voicebridges.net">Co-Founder &amp; COO</a> ·
+          <a href="#">Researcher</a> · Builder
         </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Technical Skills</p>
-          <h2 class="section-title">Technologies I work with</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-card reveal">
-            <div class="skill-icon">💻</div>
-            <h3>Languages</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">Go</span>
-              <span class="skill-tag">Swift</span>
-              <span class="skill-tag">R</span>
-            </div>
-          </div>
-          <div class="skill-card reveal">
-            <div class="skill-icon">🧠</div>
-            <h3>AI & Machine Learning</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">LangChain</span>
-              <span class="skill-tag">RAG Systems</span>
-              <span class="skill-tag">Computer Vision</span>
-              <span class="skill-tag">NLP</span>
-            </div>
-          </div>
-          <div class="skill-card reveal">
-            <div class="skill-icon">🚀</div>
-            <h3>Frameworks & Tools</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">Next.js</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Flask</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Kubernetes</span>
-            </div>
-          </div>
-          <div class="skill-card reveal">
-            <div class="skill-icon">☁️</div>
-            <h3>Cloud & Databases</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">AWS</span>
-              <span class="skill-tag">Azure</span>
-              <span class="skill-tag">GCP</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">Neo4j</span>
-              <span class="skill-tag">Pinecone</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="experience" id="experience">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Experience</p>
-          <h2 class="section-title">Where I've worked</h2>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-title">Incoming AI Engineer Intern</h3>
-                  <p class="timeline-company">VOS Advisory</p>
-                </div>
-                <span class="timeline-date">May 2026 – Aug 2026</span>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-title">Software Engineer Intern</h3>
-                  <p class="timeline-company">CodeDay</p>
-                </div>
-                <span class="timeline-date">Jun 2025 – Present</span>
-              </div>
-              <ul class="timeline-description">
-                <li>
-                  Developed custom website front-end using Next.js, React, and
-                  TypeScript, resulting in 20% increase in user engagement
-                </li>
-                <li>
-                  Built scalable Node.js application using SSR to manage
-                  high-traffic sessions for 100+ concurrent users
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-title">Software Engineer Fellow</h3>
-                  <p class="timeline-company">Google</p>
-                </div>
-                <span class="timeline-date">July 2025 – December 2025</span>
-              </div>
-              <ul class="timeline-description">
-                <li>
-                  Led cross-functional team of 50+ software engineering fellows
-                  through IT automation and project management curriculum,
-                  achieving 95% program completion rate by implementing
-                  structured mentorship frameworks and weekly progress tracking
-                  systems
-                </li>
-                <li>
-                  Delivered 12+ automation projects spanning infrastructure
-                  deployment, CI/CD pipeline optimization, and workflow
-                  automation, resulting in 40% reduction in manual processes
-                  across fellow teams by establishing best practices and code
-                  review protocols
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-title">Research Intern</h3>
-                  <p class="timeline-company">ThinkNeuro</p>
-                </div>
-                <span class="timeline-date">May 2025 – Aug 2025</span>
-              </div>
-              <ul class="timeline-description">
-                <li>
-                  Researched and developed technologies for Brain-Computer
-                  Interfaces (BCIs) and neuroprosthetics
-                </li>
-                <li>
-                  Implemented R programming and bibliometric analysis,
-                  increasing data processing efficiency by 90%
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-title">Machine Learning Researcher</h3>
-                  <p class="timeline-company">CSULB College of Engineering</p>
-                </div>
-                <span class="timeline-date">Jul 2024 – Present</span>
-              </div>
-              <ul class="timeline-description">
-                <li>
-                  Implemented AI applications in radiology, reducing manual
-                  review time by 50%
-                </li>
-                <li>
-                  Developed CNN-based computer vision model for foot X-ray
-                  analysis, improving diagnostic accuracy by 80%
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Projects</p>
-          <h2 class="section-title">Featured work</h2>
-        </div>
-        <div class="projects-grid">
-          <a
-            href="https://github.com/quachphu/Hackathon/blob/main/SoCalHackathon2024-main/README.md"
-            target="_blank"
-            class="project-card reveal"
-          >
-            <div class="project-card-content">
-              <span class="project-badge">🏆 Best AI Project</span>
-              <h3>VoiceBridges</h3>
-              <p class="project-tech">Python • PyAutoGUI • Flask • OpenAI</p>
-              <ul class="project-description">
-                <li>
-                  Built assistive technology enabling voice-controlled
-                  navigation for users with disabilities
-                </li>
-                <li>
-                  Developed RESTful API endpoints improving system automation
-                  speed by 50%
-                </li>
-                <li>
-                  Integrated OpenAI API enhancing command interpretation
-                  accuracy by 35%
-                </li>
-              </ul>
-              <span class="card-link-indicator">View on GitHub →</span>
-            </div>
-          </a>
-          <a
-            href="https://github.com/quachphu/Hackathon/tree/main/UCSB-main"
-            target="_blank"
-            class="project-card reveal"
-          >
-            <div class="project-card-content">
-              <span class="project-badge">Full Stack</span>
-              <h3>Gaucho Grub</h3>
-              <p class="project-tech">
-                • Javascript • TypeScript • Node.js • Python • OpenCV  • React Native • Flask • PostgreSQL • Langchain 
-              </p>
-              <ul class="project-description">
-                <li>
-                  Implemented real-time wait time prediction for UCSB dining
-                  halls with 92% accuracy
-                </li>
-                <li>
-                  Built comprehensive RESTful API processing 1,000+ daily
-                  requests with 98% uptime
-                </li>
-              </ul>
-              <span class="card-link-indicator">View on GitHub →</span>
-            </div>
-          </a>
-          <a
-            href="https://www.linkedin.com/posts/quachthienphu_just-published-a-write-up-from-my-recent-activity-7402151632437977088-eWAp?utm_source=share&utm_medium=member_desktop&rcm=ACoAADih51sBNVKQWp2vp1XqHEyPfH5WfGkDUVw"
-            target="_blank"
-            class="project-card reveal"
-          >
-            <div class="project-card-content">
-              <span class="project-badge">Open Sources Contribution</span>
-              <h3>Dagster Cloud Native Data Orchestration Platform</h3>
-              <p class="project-tech">
-                • Python • React • TypeScript • GraphQL
-              </p>
-              <ul class="project-description">
-                <li>
-                    Fixed Dagster open-source bug (7.5K stars) affecting 1,000+ users by implementing field validation logic to resolve TypeError in Component configuration system
-                </li>
-                <li>
-                    Added comprehensive test coverage with 2 regression tests covering edge cases for dict and list factory functions
-                </li>
-              </ul>
-              <span class="card-link-indicator">View on GitHub →</span>
-            </div>
-          </a>
-          
-        </div>
-      </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="achievements" id="achievements">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Achievements</p>
-          <h2 class="section-title">Leadership & Recognition</h2>
-        </div>
-        <div class="achievements-grid">
-          <a
-            href="https://www.linkedin.com/pulse/hacking-our-way-through-usc-dain-protocol-omy2e/?trackingId=UtUKHU3QXsYJOvRueBmYmQ%3D%3D"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">🏆</div>
-            <h3>1st Place - USC AI Hackathon</h3>
-            <p>
-              Competed against <span class="highlight">300 participants</span>
-            </p>
-            <p>October 2024</p>
-            <span class="card-link-indicator">View Project →</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/posts/loyola-marymount-university-college-of-business-administration_lmucba-lmuisba-lmumsba-activity-7325928721977081857-8lZ4?utm_source=share&utm_medium=member_desktop&rcm=ACoAADih51sBNVKQWp2vp1XqHEyPfH5WfGkDUVw"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">🥈</div>
-            <h3>2nd Place - LMU Datathon</h3>
-            <p>
-              Competed against <span class="highlight">150 participants</span>
-            </p>
-            <p>April 2025</p>
-            <span class="card-link-indicator">View Details →</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/posts/quachthienphu_leadership-beachhacks-csulb-activity-7329375838729056257-WNxN?utm_source=share&utm_medium=member_desktop&rcm=ACoAADih51sBNVKQWp2vp1XqHEyPfH5WfGkDUVw"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">👔</div>
-            <h3>Vice President - ACM CSULB</h3>
-            <p>
-              <span class="highlight"
-                >Student Organization Recognition Award</span
-              >
-            </p>
-            <p>Leadership Excellence</p>
-            <span class="card-link-indicator">View Details →</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/posts/quachthienphu_beachhacks-csulb-hackathon-activity-7309950515054837760-vLpR?utm_source=share&utm_medium=member_desktop&rcm=ACoAADih51sBNVKQWp2vp1XqHEyPfH5WfGkDUVw"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">🚀</div>
-            <h3>Hackathon Lead - Beach Hacks</h3>
-            <p><span class="highlight">Best Event of Year 2025</span></p>
-            <p>CSULB Recognition</p>
-            <span class="card-link-indicator">View Details →</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/posts/quachthienphu_gobeach-csulb-soar-activity-7207373284823244801-i99E?utm_source=share&utm_medium=member_desktop&rcm=ACoAADih51sBNVKQWp2vp1XqHEyPfH5WfGkDUVw"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">🌟</div>
-            <h3>SOAR Leader</h3>
-            <p>
-              Guiding & mentoring
-              <span class="highlight">first-semester students</span>
-            </p>
-            <p>New Student and Family Program</p>
-            <span class="card-link-indicator">View Details →</span>
-          </a>
-          <a
-            href="https://www.csulb.edu/maps-program/beach-academy-summer-grant"
-            target="_blank"
-            class="achievement-card reveal"
-          >
-            <div class="achievement-icon">💰</div>
-            <h3>Beach Summer Grant</h3>
-            <p>
-              Awarded <span class="highlight">$6,000</span> research funding
-            </p>
-            <p>CSULB Research Grant</p>
-            <span class="card-link-indicator">View Details →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="education" id="education">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Education</p>
-          <h2 class="section-title">Academic background</h2>
-        </div>
-        <div class="education-card reveal">
-          <div class="education-icon">🎓</div>
-          <div class="education-content">
-            <h3>Bachelor of Science in Computer Science</h3>
-            <p class="education-school">
-              California State University Long Beach
-            </p>
-            <p class="education-date">Anticipated Graduation: May 2027</p>
-            <ul class="education-details">
-              <li>
-                President's Honor List (2022-2023), Dean's List (2024-2025)
-              </li>
-              <li>Computer Science Honor Student</li>
-              <li>
-                Relevant Coursework: Data Structures & Algorithms, OOP, Software
-                Engineering, Machine Learning, Deep Learning
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-      <div class="section-container">
-        <div class="section-header reveal">
-          <p class="section-label">// Get in Touch</p>
-          <h2 class="contact-title">
-            Let's build something<br />amazing together
-          </h2>
-        </div>
-        <p class="contact-description reveal">
-          I'm always open to discussing new opportunities, collaborations, or
-          just having a chat about tech.
+        <p class="cvbio">
+          I am a CS student at <strong>Cal State Long Beach</strong> (ML
+          specialization, graduating Dec 2027) originally from Vietnam. I am
+          passionate about <strong>agentic AI systems</strong> and
+          <strong>accessibility technology</strong>. I co-founded
+          <a href="https://voicebridges.net">VoiceBridge</a> — an AI voice
+          automation startup that won 1st place at the USC AI Challenge — and am
+          conducting ML research extending the
+          <strong>SiriuS multi-agent architecture</strong> on PubMedQA. I also
+          serve as ACM Vice President, BeachHacks Director, and Google SWE
+          Fellows Track Lead at CSULB.
         </p>
-        <div class="contact-links reveal">
-          <a
-            href="https://www.linkedin.com/in/quachthienphu/"
-            target="_blank"
-            class="contact-link"
-          >
+        <div class="cvcts">
+          <div class="cvct">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20" />
+              <path d="M2 12h20" /></svg
+            ><a href="https://voicebridges.net">voicebridges.net</a>
+          </div>
+          <div class="cvct">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-              />
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/quachphu"
-            target="_blank"
-            class="contact-link"
-          >
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
+              /></svg
+            ><a href="https://linkedin.com/in/quachthienphu">quachthienphu</a>
+          </div>
+          <div class="cvct">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg
+            ><a href="mailto:phu@voicebridges.net">phu@voicebridges.net</a>
+          </div>
+          <div class="cvct">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-              />
-            </svg>
-            GitHub
-          </a>
-          <a
-            href="https://flowcv.com/resume/scs0tnuhgcap"
-            target="_blank"
-            class="contact-link"
-          >
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              /></svg
+            ><a href="https://github.com/quachphu" target="_blank">@quachphu</a>
+          </div>
+          <div class="cvct">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h6v6h6v10H6z"
-              />
-            </svg>
-            Resume
-          </a>
-          <a
-            href="https://www.youtube.com/@phuquach6671"
-            target="_blank"
-            class="contact-link"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-              />
-            </svg>
-            YouTube
-          </a>
+                d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"
+              /></svg
+            ><a href="https://devpost.com" target="_blank">Devpost</a>
+          </div>
         </div>
-      </div>
-    </section>
+        <a href="#" class="cvdl"
+          ><svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" /></svg
+          >Resume (PDF)</a
+        >
 
-    <!-- Footer -->
-    <footer>
-      <p>Designed & Built by <span>Phu Quach</span> © 2025</p>
+        <div class="cvsec">
+          <div class="cvsect">Education</div>
+          <div class="cve">
+            <div class="cvdate">Aug. 2023 — Dec. 2027</div>
+            <div>
+              <div class="cvdeg">
+                B.S. in Computer Science (ML Specialization)
+              </div>
+              <div class="cvorg">
+                Cal State Long Beach (CSULB), Long Beach, CA
+              </div>
+              <div class="cvgpa">GPA: In Progress</div>
+              <div>
+                <span class="awdtag">3× Hackathon &amp; Datathon Winner</span
+                ><span class="awdtag">Break Through Tech AI Fellow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Industry Research Experience</div>
+          <div class="cve">
+            <div class="cvdate">Summer 2026</div>
+            <div>
+              <div class="cvdeg">OneHope Inc., Pompano Beach, FL</div>
+              <div class="cvrole">Data Engineer Intern</div>
+              <div class="cvdesc">
+                Building data pipelines and analytics infrastructure. CPT
+                authorized, on-site housing provided.
+              </div>
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">2024 — Present</div>
+            <div>
+              <div class="cvdeg">VoiceBridge, Irvine, CA</div>
+              <div class="cvrole">
+                Co-Founder &amp; COO · AI Voice Control &amp; Desktop Automation
+                Startup
+              </div>
+              <ul class="cvbuls">
+                <li>
+                  Leading strategy, operations, and business development
+                  alongside Co-Founder &amp; Lead Engineer Bryan Tineo.
+                </li>
+                <li>
+                  1st Place USC AI Challenge. Competed in Sunstone Innovation
+                  Challenge 2026 — 6 business plan iterations, financial
+                  modeling, SWOT analysis.
+                </li>
+                <li>Secured mentorship from Jim Cooper and Wade Martin.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">2023–2024</div>
+            <div>
+              <div class="cvdeg">ThinkNeuro, Remote</div>
+              <div class="cvrole">Research Intern</div>
+              <div class="cvdesc">
+                BCI research — EEG signal processing pipelines for real-time
+                motor intent decoding for assistive technology.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Academic Research Experience</div>
+          <div class="cve">
+            <div class="cvdate">2025 — Present</div>
+            <div>
+              <div class="cvdeg">Cal State Long Beach (CSULB)</div>
+              <div class="cvrole">ML Research — CGEV Thesis</div>
+              <div class="cvdesc">
+                Extending the SiriuS multi-agent LLM architecture
+                (arXiv:2502.04780) on PubMedQA (500 questions) using
+                gpt-3.5-turbo-0125 and gpt-4.1-nano. Phase 2–5 complete.
+                Investigating BioASQ for dataset expansion; addressing
+                catastrophic forgetting in fine-tuning.
+              </div>
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">2023–2024</div>
+            <div>
+              <div class="cvdeg">Cal State Long Beach (CSULB)</div>
+              <div class="cvrole">ML / Computer Vision Research</div>
+              <div class="cvdesc">
+                CNN-based medical imaging research — 80% improvement in
+                diagnostic accuracy using transfer learning, data augmentation,
+                and custom architecture optimization.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Leadership Experience</div>
+          <div class="cve">
+            <div class="cvdate">2024 — Present</div>
+            <div>
+              <div class="cvdeg">ACM at CSULB, Long Beach, CA</div>
+              <div class="cvrole">Vice President</div>
+              <div class="cvdesc">
+                Organizing technical workshops, mentorship events, and career
+                development programming for CSULB's CS community.
+              </div>
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">2024 — Present</div>
+            <div>
+              <div class="cvdeg">BeachHacks, CSULB</div>
+              <div class="cvrole">Director</div>
+              <div class="cvdesc">
+                Overseeing CSULB's flagship hackathon — logistics, sponsorships
+                ($11K+ secured), mentors, and event operations for 200+
+                attendees.
+              </div>
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">2024 — Present</div>
+            <div>
+              <div class="cvdeg">CSULB / ACM</div>
+              <div class="cvrole">Google SWE Fellows Track Lead</div>
+              <div class="cvdesc">
+                Connecting CSULB students with Google's SWE Fellows pipeline —
+                interview prep, mentorship, and application support.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Honors and Awards</div>
+          <div class="cvrow">
+            <div class="cvry">2025</div>
+            <div>
+              <div class="cvrn">1st Place — USC AI Challenge</div>
+              <div class="cvrs">
+                VoiceBridges won 1st place among university teams across
+                Southern California.
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2025</div>
+            <div>
+              <div class="cvrn">2nd Place — LMU Datathon</div>
+              <div class="cvrs">
+                2nd place overall at the LMU data science competition.
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2024–25</div>
+            <div>
+              <div class="cvrn">3× Hackathon &amp; Datathon Winner</div>
+              <div class="cvrs">
+                Multiple wins across USC, LMU, UCI, and CSULB-hosted events.
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2024–25</div>
+            <div>
+              <div class="cvrn">Break Through Tech AI Fellow</div>
+              <div class="cvrs">
+                Selected for the Break Through Tech AI Fellowship through
+                Cornell Tech.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Hackathons and Competitions</div>
+          <div class="cvrow">
+            <div class="cvry">2026</div>
+            <div>
+              <div class="cvrn">
+                Glitch @ UCLA — <em>CineAI / AuraDirector</em>
+              </div>
+              <div class="cvrm">
+                Gemini API Hackathon · Gemini 3.1, Veo 3.1, Lyria RealTime,
+                Vertex AI
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2026</div>
+            <div>
+              <div class="cvrn">UCI Hackathon — <em>CrisisLine AI</em></div>
+              <div class="cvrm">
+                988 crisis overflow · Twilio, AssemblyAI, GPT-4o, ElevenLabs ·
+                with Khoi &amp; Syn Nguyen
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2025</div>
+            <div>
+              <div class="cvrn">BeachHacks — <em>NeuroFlow</em></div>
+              <div class="cvrm">
+                Multi-agent study companion · Fetch.ai uAgents · with Anish
+                Kancherla
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2025</div>
+            <div>
+              <div class="cvrn">
+                USC AI Challenge — <em>VoiceBridges</em> &nbsp;<span
+                  class="prize"
+                  >🏆 1st Place Overall</span
+                >
+              </div>
+              <div class="cvrm">AI voice control and desktop automation</div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">2025</div>
+            <div>
+              <div class="cvrn">
+                LMU Datathon &nbsp;<span class="prize">🥈 2nd Place</span>
+              </div>
+              <div class="cvrm">Data analysis and visualization challenge</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Publications</div>
+          <div class="cvrow">
+            <div class="cvry">T1</div>
+            <div>
+              <div class="cvrn">
+                Extending SiriuS: Multi-Agent LLM Orchestration for Biomedical
+                QA
+              </div>
+              <div class="cvrs">
+                <strong>Quach Thien Phu</strong> · CGEV Thesis, CSULB · In
+                Progress 2026 ·
+                <a
+                  href="https://arxiv.org/abs/2502.04780"
+                  target="_blank"
+                  style="color: var(--accent)"
+                  >Base Paper (arXiv) ↗</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="cvrow">
+            <div class="cvry">R1</div>
+            <div>
+              <div class="cvrn">CNN-Based Medical Imaging Diagnostics</div>
+              <div class="cvrs">
+                <strong>Quach Thien Phu</strong> et al. · CSULB Undergraduate
+                Research · 2023–2024
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">Service</div>
+          <div class="cve">
+            <div class="cvdate">Organizer</div>
+            <div class="cvdesc">
+              <strong>BeachHacks</strong> at CSULB [2024, 2025] &nbsp;·&nbsp;
+              <strong>ACM Technical Workshops</strong> at CSULB [2024–2026]
+            </div>
+          </div>
+          <div class="cve">
+            <div class="cvdate">Member</div>
+            <div class="cvdesc">
+              Association for Computer Machinery (<strong>ACM</strong>) · IEEE
+              Signal Processing Society · SHPE · 2023–Present
+            </div>
+          </div>
+        </div>
+
+        <div class="cvsec">
+          <div class="cvsect">References</div>
+          <div class="refg">
+            <div class="refc">
+              <div class="refn">Bryan Tineo</div>
+              <div class="refr">Lead Engineer &amp; Co-Founder</div>
+              <div class="refo">VoiceBridge</div>
+            </div>
+            <div class="refc">
+              <div class="refn">Jim Cooper</div>
+              <div class="refr">Mentor &amp; Advisor</div>
+              <div class="refo">Sunstone Innovation Challenge 2026</div>
+            </div>
+            <div class="refc">
+              <div class="refn">Wade Martin</div>
+              <div class="refr">Mentor &amp; Advisor</div>
+              <div class="refo">Sunstone Innovation Challenge 2026</div>
+            </div>
+            <div class="refc">
+              <div class="refn">CSULB Faculty Advisor</div>
+              <div class="refr">CGEV Thesis Supervisor</div>
+              <div class="refo">Cal State Long Beach</div>
+            </div>
+          </div>
+        </div>
+        <p class="le">Last edited on: March 31, 2026</p>
+      </div>
+    </div>
+
+    <footer class="sfooter">
+      <p>
+        Quach Thien Phu &nbsp;·&nbsp; CS @ CSULB &nbsp;·&nbsp;
+        <a href="https://voicebridges.net" style="color: var(--accent)"
+          >voicebridges.net</a
+        >
+      </p>
     </footer>
 
+    <!-- NEWS MODAL -->
+    <div class="mo" id="nmo" onclick="closeNM(event)">
+      <div
+        class="mb"
+        style="max-width: 640px"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          class="mc"
+          onclick="document.getElementById('nmo').classList.remove('open')"
+        >
+          ×
+        </button>
+        <div id="nminner"></div>
+      </div>
+    </div>
+    <!-- PAPER MODAL -->
+    <div class="mo" id="pmo" onclick="closePM(event)">
+      <div
+        class="mb"
+        style="max-width: 620px"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          class="mc"
+          onclick="document.getElementById('pmo').classList.remove('open')"
+        >
+          ×
+        </button>
+        <div id="pminner"></div>
+      </div>
+    </div>
+
     <script>
-      // Scroll reveal animation
-      const revealElements = document.querySelectorAll(".reveal");
-
-      const revealOnScroll = () => {
-        revealElements.forEach((element) => {
-          const elementTop = element.getBoundingClientRect().top;
-          const windowHeight = window.innerHeight;
-
-          if (elementTop < windowHeight - 100) {
-            element.classList.add("active");
-          }
+      /* NAV */
+      document.querySelectorAll(".site-nav a").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelectorAll(".site-nav a")
+            .forEach((x) => x.classList.remove("active"));
+          document
+            .querySelectorAll(".page")
+            .forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+          document
+            .getElementById("page-" + a.dataset.page)
+            .classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
+      });
+      /* FILTERS */
+      document.querySelectorAll("#news-filters .fb").forEach((b) => {
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("#news-filters .fb")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const f = b.dataset.filter;
+          document.querySelectorAll("#sgrid .sc").forEach((c) => {
+            c.style.display =
+              f === "all" || c.dataset.category === f ? "" : "none";
+          });
+        });
+      });
+      document.querySelectorAll("#proj-filters .fb").forEach((b) => {
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("#proj-filters .fb")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const f = b.dataset.filter;
+          document.querySelectorAll("#pgrid2 .pc").forEach((c) => {
+            c.style.display =
+              f === "all" || c.dataset.category === f ? "" : "none";
+          });
+        });
+      });
+
+      /* ===== BLOG POSTS ===== */
+      const POSTS = {
+        cineai: {
+          title:
+            "Building CineAI at Glitch @ UCLA: From Pivot Hell to Cinematic AI",
+          date: "March 28, 2026",
+          body: `
+      <p>The Glitch @ UCLA Gemini API Hackathon was one of the most intense creative experiences I've had as a builder. Twenty-four hours. A partner who's as stubborn about pivoting as I am. And a mandate to use Google's latest generative media stack.</p>
+
+      <p>We started with <strong>Nova</strong> — an AI-powered desktop assistant that could proactively suggest actions based on your screen context. It was clever. It was technically interesting. It was also, as we realized around hour four, a product that would take three months to build properly, not 24 hours.</p>
+
+      <h2>The First Pivot: MemoryBridge</h2>
+
+      <p>We killed Nova at midnight and rebuilt into <strong>MemoryBridge</strong> — a dementia memory therapy tool that would generate personalized video recaps of a user's life moments, narrated by a familiar voice, to help patients reconnect with their past.</p>
+
+      <p>I still think MemoryBridge is a genuinely important idea. The problem: we needed actual user photos and voice samples to make it work, and neither of us had figured out how to demo a product that requires deeply personal data from strangers at 2am.</p>
+
+      <blockquote><p>So as one does, we killed the project, ate some food we found on a random table, and started over.</p></blockquote>
+
+      <h2>The Second Pivot: CineAI</h2>
+
+      <p>At 3am, one of us said: "What if instead of pulling memories IN, we generated experiences OUT?" That was the seed of <strong>CineAI</strong> — now also called AuraDirector.</p>
+
+      <p>The concept: you type a premise ("a thriller about an AI that becomes self-aware in a server farm") and the system generates a short cinematic teaser — full video, original score, proper cinematographic framing.</p>
+
+      <h2>The Stack</h2>
+
+      <p>We built on Google's full generative media stack:</p>
+      <ul>
+        <li><strong>Gemini 3.1</strong> — script generation, shot descriptions, directorial notes</li>
+        <li><strong>Veo 3.1</strong> — video generation from shot descriptions</li>
+        <li><strong>Lyria RealTime</strong> — original music generation matched to mood and pacing</li>
+        <li><strong>Google Cloud Vertex AI</strong> — orchestration layer tying all three together</li>
+      </ul>
+
+      <p>The hardest part wasn't the technical integration — it was the prompt engineering for Veo. Getting consistent visual style across multiple shots without "style drift" between clips took most of our remaining hours.</p>
+
+      <h2>What I'd Do Differently</h2>
+
+      <p>Start with the demo constraint, not the idea. Every pivot we made was because we built something cool that we couldn't demo effectively in 60 seconds to a panel of judges. If I'd thought about the demo first — "we need a single input, single dramatic output" — we'd have landed on CineAI much faster.</p>
+
+      <p>Also: eat dinner before the hackathon, not at 2am.</p>
+    `,
+        },
+        cgev: {
+          title: "What I Learned Running the CGEV Pipeline on PubMedQA",
+          date: "February 2026",
+          body: `
+      <p>Six months ago I started my CGEV undergraduate thesis: extending the <a href="https://arxiv.org/abs/2502.04780">SiriuS multi-agent LLM architecture</a> to biomedical question answering on PubMedQA. I'm now deep enough in to have some things to say about what actually works, what the research papers don't tell you, and why catastrophic forgetting nearly ended my thesis before Phase 6.</p>
+
+      <h2>What SiriuS Actually Does</h2>
+
+      <p>SiriuS is a multi-agent framework where multiple LLM "actors" independently attempt a task, and a "critic" agent evaluates their outputs and either synthesizes a final answer or routes back for another attempt. The original paper tests this on general reasoning benchmarks. My thesis asks: does this generalize to a specialized medical QA domain?</p>
+
+      <p>The short answer from Phases 2–5: yes, it generalizes, but the performance delta over single-agent baselines is smaller than you'd expect from the paper, and it costs roughly 3–4× more in API calls.</p>
+
+      <h2>The Fine-Tuning Disaster</h2>
+
+      <p>Phase 5 involved fine-tuning <code>gpt-3.5-turbo-0125</code> on correct PubMedQA answers before using it as an actor in the pipeline. The theory: a domain-adapted base model should be a better actor than an off-the-shelf one.</p>
+
+      <blockquote><p>The fine-tuned model answered "yes" to almost every question. It had learned the distribution of correct answers without learning to reason about them.</p></blockquote>
+
+      <p>This is textbook catastrophic forgetting — the model optimized so hard for the fine-tuning examples that it lost its generalization capabilities. The fix we're exploring for Phase 6: BioASQ, which provides a much larger and more diverse set of biomedical QA examples to fine-tune on, hopefully preventing the distribution collapse.</p>
+
+      <h2>What's Actually Hard About This</h2>
+
+      <p>The biggest challenge isn't the ML — it's the infrastructure. OpenAI's fine-tuning queue is non-deterministic. Jobs that should take an hour sometimes sit for six. When you're running an experiment with a Phase 5 that depends on a Phase 4 fine-tuned model, delays compound. My thesis timeline has slipped twice because of API infrastructure, not because of my research.</p>
+
+      <p>The lesson: always have a fallback experiment that doesn't depend on external infrastructure. I've started running Phase 5 with <code>gpt-4.1-nano</code> directly (no fine-tuning) as a baseline comparison so the thesis isn't blocked.</p>
+
+      <h2>Where I Am Now</h2>
+
+      <p>Phases 2–5 are complete and documented. Phase 6 (BioASQ expansion) is the next milestone. If BioASQ resolves the catastrophic forgetting issue, the thesis conclusion becomes interesting: multi-agent architectures work for medical QA, but the quality of domain adaptation matters more than the number of agents.</p>
+
+      <p>If it doesn't — that's also a publishable finding.</p>
+    `,
+        },
+        voicebridge: {
+          title: "On Building VoiceBridge: Accessibility Tech as a Business",
+          date: "January 2026",
+          body: `
+      <p>VoiceBridge started as a hackathon project. A weekend at the USC AI Challenge, a problem we both cared about, and a technical idea that felt genuinely novel. We built it, won first place, and then did something most hackathon teams don't: we kept going.</p>
+
+      <p>This is a reflection on what that "kept going" actually looked like — the business plan iterations, the pivot from consumer to B2B, the Sunstone Innovation Challenge, and why building accessibility technology is both harder and more important than most AI products.</p>
+
+      <h2>The Original Idea</h2>
+
+      <p>The premise was simple: your computer should respond to your voice the way a capable assistant would. Not "Hey Siri, what's the weather" — but "open my last email from Bryan, reply saying I'll be 10 minutes late, then minimize it and pull up the design file we were working on."</p>
+
+      <p>We built the first version in 48 hours. It worked well enough to win, and the judges' reaction told us something important: the people who got most excited weren't developers curious about the tech. They were people who said things like "my mother could really use this" or "I have a friend with ALS who..."</p>
+
+      <blockquote><p>The product wasn't interesting as a productivity tool. It was important as an accessibility tool.</p></blockquote>
+
+      <h2>The Business Plan Problem</h2>
+
+      <p>Between the USC win and Sunstone, Bryan and I wrote six versions of our business plan. Version 1 was a consumer app. Version 2 added an enterprise tier. By Version 4, we'd done enough market research to realize the consumer accessibility market is extremely hard to monetize — users who need accessibility tech often can't pay premium prices, and insurance coverage for software tools is nearly nonexistent.</p>
+
+      <p>Version 5 was the pivot: B2B, targeting employers who have ADA compliance obligations. Companies are legally required to provide reasonable accommodations for employees with disabilities. VoiceBridge becomes an accommodation — deployable by HR, billable to the employer, not the individual.</p>
+
+      <h2>What Sunstone Taught Us</h2>
+
+      <p>Jim Cooper and Wade Martin pushed us on every assumption. The questions I remember most: "What does success look like in 18 months, and what's the one thing that has to be true for you to get there?" and "You're pitching me a compliance product, but your demo feels like a consumer product — which is it?"</p>
+
+      <p>Both questions were right. We were still emotionally attached to the consumer framing while trying to sell a B2B product. The pitch got cleaner when we stopped trying to be both.</p>
+
+      <h2>Where We Are Now</h2>
+
+      <p>Version 6 of the business plan is the cleanest thing we've built together — cleaner than the code, honestly. The product road map is three features deep. We have a deployment model, a pricing structure, and two pilot conversations with potential enterprise customers.</p>
+
+      <p>We also still have a long way to go. But I'm glad we kept going.</p>
+    `,
+        },
       };
 
-      window.addEventListener("scroll", revealOnScroll);
-      window.addEventListener("load", revealOnScroll);
+      function openPost(id) {
+        const p = POSTS[id];
+        if (!p) return;
+        document.getElementById("bp-title").textContent = p.title;
+        document.getElementById("bp-date").textContent = p.date.toUpperCase();
+        document.getElementById("bp-body").innerHTML = p.body;
+        const view = document.getElementById("blog-post-view");
+        view.classList.add("open");
+        view.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
 
-      // Nav scroll effect
-      const nav = document.querySelector("nav");
+      function closePost() {
+        document.getElementById("blog-post-view").classList.remove("open");
+        document.body.style.overflow = "";
+      }
 
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-          nav.classList.add("scrolled");
-        } else {
-          nav.classList.remove("scrolled");
+      /* NEWS MODAL */
+      let cIdx = 0,
+        cLen = 0;
+      const ND = {
+        "usc-win": {
+          t: "1st Place — USC AI Challenge",
+          b: "<p>VoiceBridges competed at the USC AI Challenge and walked away with 1st place overall. This validated that our AI voice control technology solved a real accessibility problem judges genuinely cared about.</p>",
+          ph: [
+            { e: "🏆", l: "Award ceremony" },
+            { e: "🎙️", l: "VoiceBridge demo" },
+            { e: "👥", l: "Team photo" },
+          ],
+          lk: [
+            { t: "web", lb: "VoiceBridge", url: "https://voicebridges.net" },
+            {
+              t: "li",
+              lb: "LinkedIn Post",
+              url: "https://linkedin.com/in/quachthienphu",
+            },
+          ],
+        },
+        "onehope-intern": {
+          t: "Joining OneHope Inc. as Data Engineer Intern",
+          b: "<p>Excited to be joining OneHope Inc. in Pompano Beach, FL as a Data Engineer Intern for Summer 2026. OneHope is a purpose-driven wine brand donating a portion of every bottle to charity. I'll build data pipelines and analytics infrastructure. CPT authorized through CSULB, on-site housing provided.</p>",
+          ph: [
+            { e: "🚀", l: "Starting the journey" },
+            { e: "📊", l: "Data engineering work" },
+          ],
+          lk: [
+            { t: "web", lb: "OneHope Website", url: "https://onehopewine.com" },
+          ],
+        },
+        "cineai-hack": {
+          t: "CineAI / AuraDirector at Glitch @ UCLA",
+          b: "<p>One of the most intense 24-hour sprints I've done. We pivoted twice — from Nova (AI desktop assistant) to MemoryBridge (dementia therapy) — before landing on CineAI: type a concept, get a cinematic trailer back.</p><p>Powered by Gemini 3.1, Veo 3.1, Lyria RealTime, and Google Cloud Vertex AI.</p>",
+          ph: [
+            { e: "🎬", l: "Hacking at UCLA" },
+            { e: "💻", l: "CineAI demo" },
+            { e: "🤝", l: "Team photo" },
+          ],
+          lk: [{ t: "gh", lb: "GitHub", url: "https://github.com/quachphu" }],
+        },
+        "crisisline-hack": {
+          t: "CrisisLine AI at UCI Hackathon",
+          b: "<p>Built with Khoi Nguyen and Syn Nguyen — a real-time overflow system for the 988 crisis lifeline. Every prompt constrained to safe messaging guidelines, always offering human escalation.</p><p>Stack: Twilio → AssemblyAI → GPT-4o → ElevenLabs → FastAPI.</p>",
+          ph: [
+            { e: "📞", l: "CrisisLine AI demo" },
+            { e: "👥", l: "Team at UCI" },
+          ],
+          lk: [{ t: "gh", lb: "GitHub", url: "https://github.com/quachphu" }],
+        },
+        "lmu-datathon": {
+          t: "2nd Place — LMU Datathon",
+          b: "<p>Placed 2nd at the LMU Datathon — a weekend-long data science competition involving real-world datasets, statistical analysis, and a compelling narrative presentation.</p>",
+          ph: [
+            { e: "🥈", l: "2nd place award" },
+            { e: "📈", l: "Analysis presentation" },
+          ],
+          lk: [
+            {
+              t: "li",
+              lb: "LinkedIn Post",
+              url: "https://linkedin.com/in/quachthienphu",
+            },
+          ],
+        },
+        "neuroflow-hack": {
+          t: "Built NeuroFlow at BeachHacks",
+          b: "<p>Anish Kancherla and I built NeuroFlow using Fetch.ai's uAgents framework. Three agents: progress tracker, quiz generator, difficulty adapter. A patient tutor that never gets tired.</p>",
+          ph: [
+            { e: "🧠", l: "NeuroFlow demo" },
+            { e: "👨‍💻", l: "Building with Anish" },
+          ],
+          lk: [
+            { t: "gh", lb: "GitHub", url: "https://github.com/quachphu" },
+            { t: "dp", lb: "Devpost", url: "https://devpost.com" },
+          ],
+        },
+        "cgev-thesis": {
+          t: "CGEV Thesis: Extending SiriuS on PubMedQA",
+          b: '<p>My CGEV thesis extends SiriuS multi-agent architecture (<a href="https://arxiv.org/abs/2502.04780" target="_blank" style="color:var(--accent)">arXiv:2502.04780</a>) to biomedical QA. 500 PubMedQA questions, Phase 2–5 complete. BioASQ flagged for Phase 6 expansion.</p>',
+          ph: [
+            { e: "📄", l: "Architecture diagram" },
+            { e: "🔬", l: "Pipeline results" },
+          ],
+          lk: [
+            {
+              t: "ar",
+              lb: "Base Paper (arXiv)",
+              url: "https://arxiv.org/abs/2502.04780",
+            },
+          ],
+        },
+        "voicebridge-startup": {
+          t: "Co-Founder & COO of VoiceBridge",
+          b: "<p>VoiceBridge started as a hackathon project. I co-founded it with Bryan Tineo with a belief: computers should be accessible to everyone. As COO I handle strategy, ops, and investor relations. Sunstone Innovation Challenge 2026 — 6 business plan iterations, mentorship from Jim Cooper and Wade Martin.</p>",
+          ph: [
+            { e: "🎙️", l: "VoiceBridge demo" },
+            { e: "📊", l: "Sunstone pitch" },
+            { e: "🤝", l: "Mentorship session" },
+          ],
+          lk: [
+            {
+              t: "web",
+              lb: "VoiceBridge Website",
+              url: "https://voicebridges.net",
+            },
+          ],
+        },
+        "acm-leadership": {
+          t: "ACM VP, BeachHacks Director & Google Fellows Lead",
+          b: "<p>Three leadership hats at CSULB. As <strong>ACM VP</strong> I organize workshops and events. As <strong>BeachHacks Director</strong> I run CSULB's flagship hackathon for 200+ attendees. As <strong>Google SWE Fellows Lead</strong> I connect students to Google's fellowship pipeline.</p>",
+          ph: [
+            { e: "👥", l: "BeachHacks event" },
+            { e: "🎓", l: "ACM workshop" },
+            { e: "🚀", l: "Google SWE Fellows" },
+          ],
+          lk: [
+            {
+              t: "li",
+              lb: "LinkedIn",
+              url: "https://linkedin.com/in/quachthienphu",
+            },
+          ],
+        },
+      };
+      const RLICONS = {
+        web: {
+          bg: "#0ea5e9",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/></svg>',
+        },
+        li: {
+          bg: "#0077b5",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>',
+        },
+        gh: {
+          bg: "#1a1a1a",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+        },
+        ar: {
+          bg: "var(--accent)",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+        },
+        dp: {
+          bg: "#003e54",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.705-2.831 6.31-6.276 6.31H7.595zm2.517 2.449v7.714h1.43c2.382 0 3.479-1.322 3.479-3.857 0-2.534-1.097-3.857-3.479-3.857z"/></svg>',
+        },
+      };
+      function openNM(id) {
+        const n = ND[id];
+        if (!n) return;
+        cIdx = 0;
+        cLen = n.ph.length;
+        const slides = n.ph
+          .map(
+            (p) =>
+              `<div class="csl"><span>${p.e}</span><p>${p.l}</p><small>📷 Replace with your photo</small></div>`,
+          )
+          .join("");
+        const dots = n.ph
+          .map(
+            (_, i) =>
+              `<button class="cdot${i === 0 ? " active" : ""}" onclick="goS(${i})"></button>`,
+          )
+          .join("");
+        const lks = n.lk
+          .map((l) => {
+            const ic = RLICONS[l.t] || RLICONS.web;
+            return `<div class="rli"><div class="rlicon" style="background:${ic.bg};color:#fff">${ic.svg}</div><span class="rllb">${l.lb}:</span><a class="rlurl" href="${l.url}" target="_blank">${l.url}</a></div>`;
+          })
+          .join("");
+        document.getElementById("nminner").innerHTML =
+          `<div class="nmtit">${n.t}</div><div class="nmbody">${n.b}</div><div class="car"><div class="ctrack" id="ctr" style="display:flex;height:100%">${slides}</div>${cLen > 1 ? '<button class="cbtn cprev" onclick="shS(-1)">&#8249;</button><button class="cbtn cnext" onclick="shS(1)">&#8250;</button>' : ""}</div><div class="cdots">${dots}</div>${n.lk.length ? `<div class="rlt">Related Links</div><div class="rll">${lks}</div>` : ""}`;
+        document.getElementById("nmo").classList.add("open");
+      }
+      function shS(d) {
+        cIdx = (cIdx + d + cLen) % cLen;
+        updS();
+      }
+      function goS(i) {
+        cIdx = i;
+        updS();
+      }
+      function updS() {
+        const t = document.getElementById("ctr");
+        if (t) t.style.transform = `translateX(-${cIdx * 100}%)`;
+        document
+          .querySelectorAll(".cdot")
+          .forEach((d, i) => d.classList.toggle("active", i === cIdx));
+      }
+      function closeNM(e) {
+        if (e.target === document.getElementById("nmo"))
+          document.getElementById("nmo").classList.remove("open");
+      }
+
+      /* PAPER MODAL */
+      const PD = {
+        cgev: {
+          t: "Extending SiriuS: Multi-Agent LLM Orchestration for Biomedical Question Answering",
+          a: "Quach Thien Phu",
+          v: "CGEV Undergraduate Thesis",
+          y: "2026",
+          inst: "CSULB",
+          abs: "This thesis extends the SiriuS multi-agent LLM architecture (arXiv:2502.04780) to biomedical question answering on PubMedQA. The pipeline orchestrates multiple LLM agents (gpt-3.5-turbo-0125 and gpt-4.1-nano) across 500 questions through Phase 2–5, investigating ensemble verification strategies, fine-tuning resilience, and BioASQ dataset expansion for improved domain coverage.",
+          lk: [
+            {
+              cls: "bpaper",
+              lb: "Base Paper",
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+              url: "https://arxiv.org/abs/2502.04780",
+            },
+            {
+              cls: "bcode",
+              lb: "Code",
+              svg: '<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+              url: "https://github.com/quachphu",
+            },
+          ],
+          bib: "@misc{phu2026sirius,\n  author={Quach Thien Phu},\n  title={Extending SiriuS: Multi-Agent LLM Orchestration for Biomedical Question Answering},\n  year={2026},\n  institution={Cal State Long Beach}\n}",
+        },
+        cnn: {
+          t: "CNN-Based Medical Imaging Diagnostics: Transfer Learning for Enhanced Accuracy",
+          a: "Quach Thien Phu, CSULB ML Research Group",
+          v: "CSULB Undergraduate Research",
+          y: "2023–2024",
+          inst: "CSULB",
+          abs: "Computer vision research using CNN architectures for medical image diagnostics at CSULB. Achieved an 80% improvement in diagnostic accuracy through transfer learning on ResNet50 and EfficientNet backbones, combined with domain-specific data augmentation strategies including elastic deformation, contrast normalization, and rotation.",
+          lk: [
+            {
+              cls: "bcode",
+              lb: "Code",
+              svg: '<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+              url: "https://github.com/quachphu",
+            },
+          ],
+          bib: "@misc{phu2024cnn,\n  author={Quach Thien Phu},\n  title={CNN-Based Medical Imaging Diagnostics},\n  year={2024},\n  institution={Cal State Long Beach}\n}",
+        },
+        "voicebridge-paper": {
+          t: "VoiceBridge: Accessible AI Voice Control for Desktop Automation",
+          a: "Quach Thien Phu, Bryan Tineo",
+          v: "USC AI Challenge Presentation",
+          y: "2025",
+          inst: "CSULB",
+          abs: "VoiceBridge is an AI-powered system for hands-free desktop control through natural language commands. Combines wake-word detection, LLM-based intent parsing, and OS-level automation to enable fully accessible computer interaction for users with motor disabilities or those preferring voice-first interaction.",
+          lk: [
+            {
+              cls: "bpreview",
+              lb: "Website",
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/></svg>',
+              url: "https://voicebridges.net",
+            },
+          ],
+          bib: "@misc{phu2025voicebridge,\n  author={Quach Thien Phu and Bryan Tineo},\n  title={VoiceBridge: Accessible AI Voice Control for Desktop Automation},\n  year={2025}\n}",
+        },
+      };
+      const instMap = { CSULB: "icsulb", CMU: "icmu", MSR: "imsr" };
+      function openPM(id) {
+        const p = PD[id];
+        if (!p) return;
+        const btns = p.lk
+          .map(
+            (l) =>
+              `<a class="pmbtn ${l.cls}" href="${l.url}" target="_blank">${l.svg} ${l.lb}</a>`,
+          )
+          .join("");
+        const ic = instMap[p.inst] || "icsulb";
+        document.getElementById("pminner").innerHTML =
+          `<div class="pmtit">${p.t}</div><div class="pmmeta"><strong>Authors:</strong> ${p.a}</div><div class="pmmeta"><strong>Venue:</strong> ${p.v}</div><div class="pmmeta"><strong>Year:</strong> ${p.y}</div><div class="pmmeta" style="margin-bottom:18px"><strong>Institution:</strong> <span class="inst ${ic}">${p.inst}</span></div><div class="pmabs">${p.abs}</div><div class="pmbtns">${btns}</div><div class="bibrow"><span class="biblb">BibTeX</span><button class="bibbtn" onclick="toggleBib(this)">Show</button></div><pre class="bibcode">${p.bib}</pre>`;
+        document.getElementById("pmo").classList.add("open");
+      }
+      function toggleBib(btn) {
+        const pre = btn.closest(".mb").querySelector(".bibcode");
+        const show = !pre.style.display || pre.style.display === "none";
+        pre.style.display = show ? "block" : "none";
+        btn.textContent = show ? "Hide" : "Show";
+      }
+      function closePM(e) {
+        if (e.target === document.getElementById("pmo"))
+          document.getElementById("pmo").classList.remove("open");
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("nmo").classList.remove("open");
+          document.getElementById("pmo").classList.remove("open");
+          closePost();
         }
-      });
-
-      // Smooth scroll for nav links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        });
-      });
-
-      // Mobile menu toggle (basic implementation)
-      const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
-      const navLinks = document.querySelector(".nav-links");
-
-      mobileMenuBtn.addEventListener("click", () => {
-        navLinks.style.display =
-          navLinks.style.display === "flex" ? "none" : "flex";
+        if (document.getElementById("nmo").classList.contains("open")) {
+          if (e.key === "ArrowRight") shS(1);
+          if (e.key === "ArrowLeft") shS(-1);
+        }
       });
     </script>
   </body>
