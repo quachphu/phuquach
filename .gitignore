@@ -1,0 +1,4 @@
+.DS_Store
+
+# Raw, full-resolution source photos (500MB+) — optimized copies live in gallery/
+grind_gallery/

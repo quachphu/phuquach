@@ -82,6 +82,16 @@
         opacity: 0.5;
         mix-blend-mode: overlay;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grainPulse 5s ease-in-out infinite;
+      }
+      @keyframes grainPulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 0.36;
+        }
       }
       .bg-noise {
         position: absolute;
@@ -205,22 +215,97 @@
         min-height: calc(100vh - 32px);
         border-radius: 24px;
         overflow: hidden;
-        background: radial-gradient(circle at 20% 0%, #1b1b16 0%, #000 55%),
-          radial-gradient(circle at 85% 100%, #14140f 0%, #000 60%), #000;
+        background: url("photo/hero-bg.jpg") center 40% / cover no-repeat, #050504;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         border: 1px solid var(--cream-border);
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 10%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.8) 100%);
+        pointer-events: none;
       }
       @media (min-width: 768px) {
         .hero-frame {
           min-height: calc(100vh - 48px);
         }
       }
+      .hero-glow {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(70px);
+        mix-blend-mode: screen;
+        will-change: transform;
+        animation: glowDrift ease-in-out infinite;
+      }
+      .hero-glow-1 {
+        width: 55vw;
+        height: 55vw;
+        top: -18%;
+        left: -12%;
+        background: radial-gradient(circle, rgba(205, 178, 106, 0.22) 0%, rgba(205, 178, 106, 0) 70%);
+        animation-duration: 20s;
+      }
+      .hero-glow-2 {
+        width: 48vw;
+        height: 48vw;
+        bottom: -20%;
+        right: -8%;
+        background: radial-gradient(circle, rgba(225, 224, 204, 0.12) 0%, rgba(225, 224, 204, 0) 70%);
+        animation-duration: 26s;
+        animation-delay: -7s;
+      }
+      .hero-glow-3 {
+        width: 38vw;
+        height: 38vw;
+        top: 35%;
+        left: 55%;
+        background: radial-gradient(circle, rgba(205, 178, 106, 0.15) 0%, rgba(205, 178, 106, 0) 70%);
+        animation-duration: 32s;
+        animation-delay: -14s;
+      }
+      @keyframes glowDrift {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(5%, 7%) scale(1.1);
+        }
+        66% {
+          transform: translate(-6%, -4%) scale(0.92);
+        }
+      }
+      .hero-beam {
+        position: absolute;
+        inset: -50% -20%;
+        background: linear-gradient(
+          115deg,
+          transparent 40%,
+          rgba(225, 224, 204, 0.05) 48%,
+          rgba(225, 224, 204, 0.09) 50%,
+          rgba(225, 224, 204, 0.05) 52%,
+          transparent 60%
+        );
+        pointer-events: none;
+        animation: beamSweep 9s ease-in-out infinite;
+      }
+      @keyframes beamSweep {
+        0%,
+        100% {
+          transform: translateX(-18%);
+        }
+        50% {
+          transform: translateX(18%);
+        }
+      }
       .hero-gradient {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 30%, rgba(0, 0, 0, 0.6));
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 30%, rgba(0, 0, 0, 0.55) 78%, rgba(0, 0, 0, 0.82));
         pointer-events: none;
       }
       .hero-content {
@@ -570,12 +655,36 @@
         border: 1px solid var(--cream-border);
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        transition: transform 0.35s var(--ease), border-color 0.3s;
+        gap: 12px;
+        transition: transform 0.35s var(--ease), border-color 0.3s, background 0.3s;
       }
       .ach-card:hover {
         transform: translateY(-4px);
         border-color: rgba(225, 224, 204, 0.3);
+        background: #212121;
+      }
+      .ach-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ach-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(225, 224, 204, 0.07);
+        border: 1px solid var(--cream-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .ach-num {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--gray-500);
+        letter-spacing: 0.04em;
       }
       .ach-badge {
         display: inline-flex;
@@ -603,12 +712,27 @@
       .ach-event {
         font-size: 0.8rem;
         color: var(--gray-400);
+        margin-top: -6px;
       }
-      .ach-note {
-        font-size: 0.8rem;
-        color: var(--gray-500);
-        line-height: 1.5;
+      .ach-checks {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
         flex-grow: 1;
+      }
+      .ach-checks li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--gray-400);
+        line-height: 1.45;
+      }
+      .check-ic {
+        flex-shrink: 0;
+        margin-top: 3px;
+        color: #5fd48a;
       }
       .ach-link {
         display: inline-flex;
@@ -620,6 +744,8 @@
         letter-spacing: 0.04em;
         color: var(--cream-2);
         margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px solid var(--cream-border);
       }
       .ach-link .arrow {
         display: inline-block;
@@ -744,6 +870,165 @@
         padding: 7px 16px;
       }
 
+      /* ================= GALLERY ================= */
+      .gallery-grid {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-auto-rows: 120px;
+        grid-auto-flow: dense;
+        gap: 8px;
+      }
+      @media (min-width: 640px) {
+        .gallery-grid {
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+          grid-auto-rows: 150px;
+          gap: 10px;
+        }
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        cursor: pointer;
+        grid-row: span 1;
+        background: var(--card-2);
+      }
+      .gallery-item.portrait {
+        grid-row: span 2;
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: grayscale(0.2) contrast(1.05) brightness(0.9);
+        transition: transform 0.6s var(--ease), filter 0.5s var(--ease);
+      }
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 45%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .gallery-item::before {
+        content: "⤢";
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.5);
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 0.3s, transform 0.3s;
+        z-index: 1;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.08);
+        filter: grayscale(0) contrast(1.08) brightness(1);
+      }
+      .gallery-item:hover::after,
+      .gallery-item:hover::before {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.94);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s var(--ease);
+      }
+      .lightbox.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .lightbox img {
+        max-width: min(90vw, 1100px);
+        max-height: 84vh;
+        border-radius: 10px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        transform: scale(0.96);
+        transition: transform 0.3s var(--ease);
+      }
+      .lightbox.open img {
+        transform: scale(1);
+      }
+      .lightbox-btn {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(225, 224, 204, 0.08);
+        border: 1px solid var(--cream-border);
+        color: var(--cream);
+        font-size: 18px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      .lightbox-btn:hover {
+        background: rgba(225, 224, 204, 0.16);
+        border-color: rgba(225, 224, 204, 0.35);
+      }
+      .lightbox-close {
+        top: 20px;
+        right: 20px;
+      }
+      .lightbox-prev {
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lightbox-next {
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lightbox-count {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--gray-400);
+      }
+      @media (max-width: 640px) {
+        .lightbox-btn {
+          width: 36px;
+          height: 36px;
+          font-size: 15px;
+        }
+        .lightbox-prev {
+          left: 8px;
+        }
+        .lightbox-next {
+          right: 8px;
+        }
+      }
+
       /* ================= CONTACT / FOOTER ================= */
       .contact-frame {
         margin: 0 16px 16px;
@@ -814,6 +1099,11 @@
     <!-- ================= HERO ================= -->
     <section class="hero-outer">
       <div class="hero-frame" id="home">
+        <div class="hero-scrim"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-glow hero-glow-3"></div>
+        <div class="hero-beam"></div>
         <div class="noise-overlay"></div>
         <div class="hero-gradient"></div>
 
@@ -823,6 +1113,7 @@
             <li><a href="#experience" class="nav-link">Experience</a></li>
             <li><a href="#achievements" class="nav-link">Achievements</a></li>
             <li><a href="#leadership" class="nav-link">Leadership</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -917,20 +1208,22 @@
             <span class="tl-dot"></span>
             <div class="tl-head">
               <span class="tl-role">Founder</span>
-              <span class="tl-date">Apr 2026 — Present</span>
+              <span class="tl-date">Jan 2026 — Present</span>
             </div>
             <p class="tl-org"><b>Tabescere</b> · Self-employed · San Francisco Bay Area</p>
             <p class="tl-desc">
-              Building an AI agent that finds you a place to rent — from search to shortlist,
-              fully autonomous.
+              AI agent that learns and executes workflows across any software on your
+              computer, even apps it has never seen before — letting anyone automate their
+              entire desktop and build workflows across any application using natural
+              language or demonstration.
             </p>
           </div>
 
-          <div class="tl-item current reveal">
+          <div class="tl-item reveal">
             <span class="tl-dot"></span>
             <div class="tl-head">
               <span class="tl-role">AI Software Engineer</span>
-              <span class="tl-date">2026 — Present</span>
+              <span class="tl-date">May 2026 — Aug 2026</span>
             </div>
             <p class="tl-org"><b>Fetch.ai</b> · Internship · United States</p>
             <p class="tl-desc">
@@ -951,11 +1244,11 @@
             </p>
           </div>
 
-          <div class="tl-item current reveal">
+          <div class="tl-item reveal">
             <span class="tl-dot"></span>
             <div class="tl-head">
               <span class="tl-role">Software Engineer</span>
-              <span class="tl-date">Jun 2025 — Present</span>
+              <span class="tl-date">May 2025 — Aug 2025</span>
             </div>
             <p class="tl-org"><b>CodeDay</b> · Internship · Remote</p>
             <p class="tl-desc">
@@ -964,11 +1257,11 @@
             </p>
           </div>
 
-          <div class="tl-item current reveal">
+          <div class="tl-item reveal">
             <span class="tl-dot"></span>
             <div class="tl-head">
               <span class="tl-role">AI Researcher</span>
-              <span class="tl-date">Aug 2024 — Present</span>
+              <span class="tl-date">Jul 2024 — Dec 2025</span>
             </div>
             <p class="tl-org"><b>California State University, Long Beach</b> · Part-time · On-site</p>
             <p class="tl-desc">
@@ -1038,97 +1331,145 @@
 
         <div class="ach-grid">
           <a class="ach-card reveal" href="https://github.com/quachphu/VoiceBridge" target="_blank" rel="noopener">
-            <span class="ach-badge gold">🥇 1st Place</span>
+            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">01</span></div>
+            <span class="ach-badge gold">1st Place</span>
             <span class="ach-title">VoiceBridge</span>
             <span class="ach-event">USC AI Hackathon</span>
-            <span class="ach-note">AI voice control &amp; desktop automation, built for Dain's Challenge.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice control &amp; desktop automation</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Won Dain's Challenge track</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/NeuroFlow" target="_blank" rel="noopener">
-            <span class="ach-badge gold">🥇 1st Place</span>
+            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">02</span></div>
+            <span class="ach-badge gold">1st Place</span>
             <span class="ach-title">NeuroFlow</span>
             <span class="ach-event">BeachHacks — Fetch.ai Track</span>
-            <span class="ach-note">Multi-agent study companion orchestrating adaptive learning agents.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Multi-agent study companion</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Built on Fetch.ai uAgents</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/UCSD-HACKATHON" target="_blank" rel="noopener">
-            <span class="ach-badge gold">🥇 1st Place</span>
+            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">03</span></div>
+            <span class="ach-badge gold">1st Place</span>
             <span class="ach-title">AgenticHire</span>
             <span class="ach-event">Diamond Hacks, UCSD — Fetch.ai Prize</span>
-            <span class="ach-note">Solo build automating parts of the hiring pipeline on uAgents.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Solo build, hiring pipeline automation</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Fetch.ai uAgents framework</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/ple0309/CloudHacks-UCI-2026" target="_blank" rel="noopener">
-            <span class="ach-badge gold">🥇 1st Place</span>
+            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">04</span></div>
+            <span class="ach-badge gold">1st Place</span>
             <span class="ach-title">Mindfulness AI</span>
             <span class="ach-event">AWS Cloud Hackathon, UC Irvine</span>
-            <span class="ach-note">AI-powered mindfulness &amp; wellness app built on AWS.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI wellness app built on AWS</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Shipped solo in 24 hours</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/MealBreakAnalysis" target="_blank" rel="noopener">
-            <span class="ach-badge silver">🥈 2nd Place</span>
+            <div class="ach-top"><span class="ach-icon">🥈</span><span class="ach-num">05</span></div>
+            <span class="ach-badge silver">2nd Place</span>
             <span class="ach-title">CA Labor Code § 512(a)</span>
             <span class="ach-event">California Business Datathon, LMU</span>
-            <span class="ach-note">Compliance analysis across 25,052 shifts; flagged $232,401 in exposure.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Analyzed 25,052 employee shifts</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Flagged $232,401 in exposure</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/NovaAI" target="_blank" rel="noopener">
-            <span class="ach-badge plain">🏅 Best Use — blackboard.io (MLH)</span>
+            <div class="ach-top"><span class="ach-icon">🏅</span><span class="ach-num">06</span></div>
+            <span class="ach-badge plain">Best Use — blackboard.io (MLH)</span>
             <span class="ach-title">Nova AI</span>
             <span class="ach-event">HackTech, Caltech</span>
-            <span class="ach-note">Voice-first desktop automation agent from the VoiceBridge team.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice-first desktop automation agent</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>MLH award winner</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://www.youtube.com/watch?v=iNmtACOn_JM&t=2s" target="_blank" rel="noopener">
-            <span class="ach-badge plain">🏅 Best Use — Remy</span>
+            <div class="ach-top"><span class="ach-icon">🏅</span><span class="ach-num">07</span></div>
+            <span class="ach-badge plain">Best Use — Remy</span>
             <span class="ach-title">Planforce</span>
             <span class="ach-event">MindStudio</span>
-            <span class="ach-note">AI planning tool built on the MindStudio platform.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI planning tool</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Built on the MindStudio platform</li>
+            </ul>
             <span class="ach-link">Watch demo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/VoiceBridge" target="_blank" rel="noopener">
-            <span class="ach-badge gold">✨ Top 3 Finalist</span>
+            <div class="ach-top"><span class="ach-icon">✨</span><span class="ach-num">08</span></div>
+            <span class="ach-badge gold">Top 3 Finalist</span>
             <span class="ach-title">Sunstone Innovation Challenge</span>
             <span class="ach-event">2026 · $5,000 Funding Accelerator</span>
-            <span class="ach-note">Top 3 overall out of the full innovation challenge cohort.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Top 3 of the full cohort</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>$5,000 funding accelerator</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://warehouse-rl.netlify.app/" target="_blank" rel="noopener">
+            <div class="ach-top"><span class="ach-icon">🏆</span><span class="ach-num">09</span></div>
             <span class="ach-badge plain">Top 14 of 71+</span>
             <span class="ach-title">Warehouse AI</span>
-            <span class="ach-event">YC HUD Frontier/RSI RL Environments Hackathon</span>
-            <span class="ach-note">Reinforcement learning system for warehouse operations.</span>
+            <span class="ach-event">YC HUD Frontier/RSI RL Hackathon</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>RL system for warehouse operations</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Top 14 of 71+ submissions</li>
+            </ul>
             <span class="ach-link">View site <span class="arrow">→</span></span>
           </a>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/Apex-AI" target="_blank" rel="noopener">
+            <div class="ach-top"><span class="ach-icon">📞</span><span class="ach-num">10</span></div>
             <span class="ach-badge plain">YC Follow-up</span>
             <span class="ach-title">Apex AI</span>
             <span class="ach-event">YC Call My Agent Hackathon</span>
-            <span class="ach-note">AI calling agent — personal follow-up from YC Partner David Lieb.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI calling agent</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Follow-up from YC Partner David Lieb</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
 
           <div class="ach-card reveal">
+            <div class="ach-top"><span class="ach-icon">🎙️</span><span class="ach-num">11</span></div>
             <span class="ach-badge plain">Sponsor Follow-up</span>
             <span class="ach-title">VoiceShield Forge</span>
             <span class="ach-event">YC Voice Agents Hackathon</span>
-            <span class="ach-note">Personal follow-up from the sponsor company post-event.</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice security agent</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Personal follow-up from the sponsor company</li>
+            </ul>
           </div>
 
           <a class="ach-card reveal" href="https://github.com/quachphu/Autonomous-Healthcare-Hackathon" target="_blank" rel="noopener">
+            <div class="ach-top"><span class="ach-icon">🩺</span><span class="ach-num">12</span></div>
             <span class="ach-badge plain">Notable Recognition</span>
             <span class="ach-title">Materna</span>
-            <span class="ach-event">Healthcare Hackathon — Legion Health, Cursor, xAI</span>
-            <span class="ach-note">Autonomous maternal health voice agent; led to a coffee chat with a YC-backed CTO.</span>
+            <span class="ach-event">Legion Health, Cursor, xAI Hackathon</span>
+            <ul class="ach-checks">
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Autonomous maternal health voice agent</li>
+              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Coffee chat with a YC-backed CTO</li>
+            </ul>
             <span class="ach-link">View repo <span class="arrow">→</span></span>
           </a>
         </div>
@@ -1214,6 +1555,298 @@
       </div>
     </section>
 
+    <!-- ================= GALLERY ================= -->
+    <section class="section-pad" id="gallery" style="background:var(--card-1);">
+      <div class="bg-noise"></div>
+      <div class="container" style="position:relative;z-index:1;">
+        <p class="eyebrow">The Grind</p>
+        <h2 class="section-heading js-split">Four years of <em>hackathons, builds,</em> and the people along the way.</h2>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item reveal portrait" data-index="0">
+            <img src="gallery/thumbs/gallery-01.jpg" data-full="gallery/full/gallery-01.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="1">
+            <img src="gallery/thumbs/gallery-02.jpg" data-full="gallery/full/gallery-02.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="2">
+            <img src="gallery/thumbs/gallery-03.jpg" data-full="gallery/full/gallery-03.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="3">
+            <img src="gallery/thumbs/gallery-04.jpg" data-full="gallery/full/gallery-04.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="4">
+            <img src="gallery/thumbs/gallery-05.jpg" data-full="gallery/full/gallery-05.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="5">
+            <img src="gallery/thumbs/gallery-06.jpg" data-full="gallery/full/gallery-06.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="6">
+            <img src="gallery/thumbs/gallery-07.jpg" data-full="gallery/full/gallery-07.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="7">
+            <img src="gallery/thumbs/gallery-08.jpg" data-full="gallery/full/gallery-08.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="8">
+            <img src="gallery/thumbs/gallery-09.jpg" data-full="gallery/full/gallery-09.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="9">
+            <img src="gallery/thumbs/gallery-10.jpg" data-full="gallery/full/gallery-10.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="10">
+            <img src="gallery/thumbs/gallery-11.jpg" data-full="gallery/full/gallery-11.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="11">
+            <img src="gallery/thumbs/gallery-12.jpg" data-full="gallery/full/gallery-12.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="12">
+            <img src="gallery/thumbs/gallery-13.jpg" data-full="gallery/full/gallery-13.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="13">
+            <img src="gallery/thumbs/gallery-14.jpg" data-full="gallery/full/gallery-14.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="14">
+            <img src="gallery/thumbs/gallery-15.jpg" data-full="gallery/full/gallery-15.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="15">
+            <img src="gallery/thumbs/gallery-16.jpg" data-full="gallery/full/gallery-16.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="16">
+            <img src="gallery/thumbs/gallery-17.jpg" data-full="gallery/full/gallery-17.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="17">
+            <img src="gallery/thumbs/gallery-18.jpg" data-full="gallery/full/gallery-18.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="18">
+            <img src="gallery/thumbs/gallery-19.jpg" data-full="gallery/full/gallery-19.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="19">
+            <img src="gallery/thumbs/gallery-20.jpg" data-full="gallery/full/gallery-20.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="20">
+            <img src="gallery/thumbs/gallery-21.jpg" data-full="gallery/full/gallery-21.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="21">
+            <img src="gallery/thumbs/gallery-22.jpg" data-full="gallery/full/gallery-22.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="22">
+            <img src="gallery/thumbs/gallery-23.jpg" data-full="gallery/full/gallery-23.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="23">
+            <img src="gallery/thumbs/gallery-24.jpg" data-full="gallery/full/gallery-24.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="24">
+            <img src="gallery/thumbs/gallery-25.jpg" data-full="gallery/full/gallery-25.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="25">
+            <img src="gallery/thumbs/gallery-26.jpg" data-full="gallery/full/gallery-26.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="26">
+            <img src="gallery/thumbs/gallery-27.jpg" data-full="gallery/full/gallery-27.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="27">
+            <img src="gallery/thumbs/gallery-28.jpg" data-full="gallery/full/gallery-28.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="28">
+            <img src="gallery/thumbs/gallery-29.jpg" data-full="gallery/full/gallery-29.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="29">
+            <img src="gallery/thumbs/gallery-30.jpg" data-full="gallery/full/gallery-30.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="30">
+            <img src="gallery/thumbs/gallery-31.jpg" data-full="gallery/full/gallery-31.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="31">
+            <img src="gallery/thumbs/gallery-32.jpg" data-full="gallery/full/gallery-32.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="32">
+            <img src="gallery/thumbs/gallery-33.jpg" data-full="gallery/full/gallery-33.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="33">
+            <img src="gallery/thumbs/gallery-34.jpg" data-full="gallery/full/gallery-34.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="34">
+            <img src="gallery/thumbs/gallery-35.jpg" data-full="gallery/full/gallery-35.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal" data-index="35">
+            <img src="gallery/thumbs/gallery-36.jpg" data-full="gallery/full/gallery-36.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal" data-index="36">
+            <img src="gallery/thumbs/gallery-37.jpg" data-full="gallery/full/gallery-37.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="37">
+            <img src="gallery/thumbs/gallery-38.jpg" data-full="gallery/full/gallery-38.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="38">
+            <img src="gallery/thumbs/gallery-39.jpg" data-full="gallery/full/gallery-39.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="39">
+            <img src="gallery/thumbs/gallery-40.jpg" data-full="gallery/full/gallery-40.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="40">
+            <img src="gallery/thumbs/gallery-41.jpg" data-full="gallery/full/gallery-41.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal" data-index="41">
+            <img src="gallery/thumbs/gallery-42.jpg" data-full="gallery/full/gallery-42.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="42">
+            <img src="gallery/thumbs/gallery-43.jpg" data-full="gallery/full/gallery-43.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="43">
+            <img src="gallery/thumbs/gallery-44.jpg" data-full="gallery/full/gallery-44.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="44">
+            <img src="gallery/thumbs/gallery-45.jpg" data-full="gallery/full/gallery-45.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="45">
+            <img src="gallery/thumbs/gallery-46.jpg" data-full="gallery/full/gallery-46.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="46">
+            <img src="gallery/thumbs/gallery-47.jpg" data-full="gallery/full/gallery-47.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="47">
+            <img src="gallery/thumbs/gallery-48.jpg" data-full="gallery/full/gallery-48.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="48">
+            <img src="gallery/thumbs/gallery-49.jpg" data-full="gallery/full/gallery-49.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="49">
+            <img src="gallery/thumbs/gallery-50.jpg" data-full="gallery/full/gallery-50.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="50">
+            <img src="gallery/thumbs/gallery-51.jpg" data-full="gallery/full/gallery-51.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="51">
+            <img src="gallery/thumbs/gallery-52.jpg" data-full="gallery/full/gallery-52.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="52">
+            <img src="gallery/thumbs/gallery-53.jpg" data-full="gallery/full/gallery-53.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="53">
+            <img src="gallery/thumbs/gallery-54.jpg" data-full="gallery/full/gallery-54.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="54">
+            <img src="gallery/thumbs/gallery-55.jpg" data-full="gallery/full/gallery-55.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="55">
+            <img src="gallery/thumbs/gallery-56.jpg" data-full="gallery/full/gallery-56.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="56">
+            <img src="gallery/thumbs/gallery-57.jpg" data-full="gallery/full/gallery-57.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="57">
+            <img src="gallery/thumbs/gallery-58.jpg" data-full="gallery/full/gallery-58.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="58">
+            <img src="gallery/thumbs/gallery-59.jpg" data-full="gallery/full/gallery-59.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="59">
+            <img src="gallery/thumbs/gallery-60.jpg" data-full="gallery/full/gallery-60.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="60">
+            <img src="gallery/thumbs/gallery-61.jpg" data-full="gallery/full/gallery-61.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="61">
+            <img src="gallery/thumbs/gallery-62.jpg" data-full="gallery/full/gallery-62.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="62">
+            <img src="gallery/thumbs/gallery-63.jpg" data-full="gallery/full/gallery-63.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal wide" data-index="63">
+            <img src="gallery/thumbs/gallery-64.jpg" data-full="gallery/full/gallery-64.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="64">
+            <img src="gallery/thumbs/gallery-65.jpg" data-full="gallery/full/gallery-65.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="65">
+            <img src="gallery/thumbs/gallery-66.jpg" data-full="gallery/full/gallery-66.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="66">
+            <img src="gallery/thumbs/gallery-67.jpg" data-full="gallery/full/gallery-67.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="gallery-item reveal portrait" data-index="67">
+            <img src="gallery/thumbs/gallery-68.jpg" data-full="gallery/full/gallery-68.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+      <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+      <img id="lightboxImg" src="" alt="Enlarged hackathon photo" />
+      <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+      <span class="lightbox-count" id="lightboxCount"></span>
+    </div>
+
     <!-- ================= CONTACT ================= -->
     <section id="contact" style="padding-top: 40px;">
       <div class="contact-frame">
@@ -1266,6 +1899,58 @@
       }
       window.addEventListener("scroll", onScrollNav, { passive: true });
       onScrollNav();
+
+      // Gallery lightbox
+      (function () {
+        var items = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
+        if (!items.length) return;
+        var fulls = items.map(function (el) {
+          return el.querySelector("img").getAttribute("data-full");
+        });
+        var lightbox = document.getElementById("lightbox");
+        var lightboxImg = document.getElementById("lightboxImg");
+        var lightboxCount = document.getElementById("lightboxCount");
+        var current = 0;
+
+        function show(i) {
+          current = (i + fulls.length) % fulls.length;
+          lightboxImg.src = fulls[current];
+          lightboxCount.textContent = current + 1 + " / " + fulls.length;
+        }
+        function open(i) {
+          show(i);
+          lightbox.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+        function close() {
+          lightbox.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+
+        items.forEach(function (el, i) {
+          el.addEventListener("click", function () {
+            open(i);
+          });
+        });
+        document.getElementById("lightboxClose").addEventListener("click", close);
+        document.getElementById("lightboxPrev").addEventListener("click", function (e) {
+          e.stopPropagation();
+          show(current - 1);
+        });
+        document.getElementById("lightboxNext").addEventListener("click", function (e) {
+          e.stopPropagation();
+          show(current + 1);
+        });
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) close();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!lightbox.classList.contains("open")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft") show(current - 1);
+          if (e.key === "ArrowRight") show(current + 1);
+        });
+      })();
 
       // Role cycler in hero
       var roleWords = document.querySelectorAll(".role-word");
