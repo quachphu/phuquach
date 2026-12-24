@@ -13,6 +13,7 @@ assets/
   img/              Photos used on the pages
   video/            BeachHacks film and its silent preview
   gallery/          The grind: thumbs/ for the wall, full/ for the viewer
+  profile/          Images shown on my GitHub profile
 resume/             The PDF behind the Resume button
 ```
 
