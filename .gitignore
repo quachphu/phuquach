@@ -1,4 +1,7 @@
 .DS_Store
 
-# Raw, full-resolution source photos (500MB+) — optimized copies live in gallery/
+# Raw, full-resolution source photos (500MB+). Optimized copies live in assets/gallery/
 grind_gallery/
+
+# Old files kept on this computer only
+archive/

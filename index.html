@@ -1,2046 +1,482 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>Phu Quach — Founder · AI Engineer · Builder</title>
-    <meta
-      name="description"
-      content="Phu Quach — Founder, AI Engineer, and Builder. 7x hackathon & datathon winner building agentic AI products, CS @ CSULB."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='50' font-family='Georgia' fill='%23E1E0CC' text-anchor='middle'%3EPQ%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Instrument+Serif:ital@1&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      :root {
-        --black: #000000;
-        --card-1: #101010;
-        --card-2: #171717;
-        --card-3: #1c1c1c;
-        --cream: #e1e0cc;
-        --cream-2: #dedbc8;
-        --cream-faint: rgba(225, 224, 204, 0.7);
-        --cream-border: rgba(225, 224, 204, 0.14);
-        --gray-400: #9a988a;
-        --gray-500: #757468;
-        --gold: #cdb26a;
-        --silver: #b9b9b9;
-        --ease: cubic-bezier(0.16, 1, 0.3, 1);
-        --font: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        --serif: "Instrument Serif", serif;
-        --max: 1180px;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        font-family: var(--font);
-        background: var(--black);
-        color: var(--cream);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      .container {
-        max-width: var(--max);
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* ---------- noise textures ---------- */
-      .noise-overlay {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.5;
-        mix-blend-mode: overlay;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        animation: grainPulse 5s ease-in-out infinite;
-      }
-      @keyframes grainPulse {
-        0%,
-        100% {
-          opacity: 0.5;
-        }
-        50% {
-          opacity: 0.36;
-        }
-      }
-      .bg-noise {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.12;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      }
-
-      /* ---------- word pull-up (shared) ---------- */
-      .line-clip {
-        overflow: hidden;
-        display: block;
-      }
-      .line-inner {
-        display: inline-block;
-        transform: translateY(110%);
-        opacity: 0;
-        animation: pullUp 0.9s var(--ease) forwards;
-      }
-      @keyframes pullUp {
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-      .word-clip {
-        display: inline-block;
-        overflow: hidden;
-        vertical-align: top;
-        padding-bottom: 0.08em;
-      }
-      .word-inner {
-        display: inline-block;
-        transform: translateY(115%);
-        opacity: 0;
-        transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
-        transition-delay: var(--d, 0s);
-      }
-      .word-reveal.in-view .word-inner {
-        transform: translateY(0);
-        opacity: 1;
-      }
-
-      /* ---------- reveal on scroll ---------- */
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-      }
-      .reveal.in-view {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* ================= NAVBAR ================= */
-      .navbar {
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--black);
-        border-radius: 0 0 20px 20px;
-        padding: 10px 14px;
-        z-index: 40;
-        border: 1px solid var(--cream-border);
-        border-top: none;
-      }
-      .navbar ul {
-        list-style: none;
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      .navbar a {
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: var(--cream-faint);
-        transition: color 0.2s;
-        white-space: nowrap;
-      }
-      .navbar a:hover,
-      .navbar a.active {
-        color: var(--cream);
-      }
-      @media (min-width: 640px) {
-        .navbar {
-          padding: 12px 28px;
-          border-radius: 0 0 24px 24px;
-        }
-        .navbar ul {
-          gap: 28px;
-        }
-        .navbar a {
-          font-size: 12px;
-        }
-      }
-      @media (min-width: 900px) {
-        .navbar ul {
-          gap: 44px;
-        }
-        .navbar a {
-          font-size: 13px;
-        }
-      }
-
-      /* ================= HERO ================= */
-      .hero-outer {
-        padding: 16px;
-        min-height: 100vh;
-      }
-      @media (min-width: 768px) {
-        .hero-outer {
-          padding: 24px;
-        }
-      }
-      .hero-frame {
-        position: relative;
-        min-height: calc(100vh - 32px);
-        border-radius: 24px;
-        overflow: hidden;
-        background: url("photo/hero-bg.jpg") center 40% / cover no-repeat, #050504;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        border: 1px solid var(--cream-border);
-      }
-      .hero-scrim {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 30% 10%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.8) 100%);
-        pointer-events: none;
-      }
-      @media (min-width: 768px) {
-        .hero-frame {
-          min-height: calc(100vh - 48px);
-        }
-      }
-      .hero-glow {
-        position: absolute;
-        border-radius: 50%;
-        pointer-events: none;
-        filter: blur(70px);
-        mix-blend-mode: screen;
-        will-change: transform;
-        animation: glowDrift ease-in-out infinite;
-      }
-      .hero-glow-1 {
-        width: 55vw;
-        height: 55vw;
-        top: -18%;
-        left: -12%;
-        background: radial-gradient(circle, rgba(205, 178, 106, 0.22) 0%, rgba(205, 178, 106, 0) 70%);
-        animation-duration: 20s;
-      }
-      .hero-glow-2 {
-        width: 48vw;
-        height: 48vw;
-        bottom: -20%;
-        right: -8%;
-        background: radial-gradient(circle, rgba(225, 224, 204, 0.12) 0%, rgba(225, 224, 204, 0) 70%);
-        animation-duration: 26s;
-        animation-delay: -7s;
-      }
-      .hero-glow-3 {
-        width: 38vw;
-        height: 38vw;
-        top: 35%;
-        left: 55%;
-        background: radial-gradient(circle, rgba(205, 178, 106, 0.15) 0%, rgba(205, 178, 106, 0) 70%);
-        animation-duration: 32s;
-        animation-delay: -14s;
-      }
-      @keyframes glowDrift {
-        0%,
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
-        33% {
-          transform: translate(5%, 7%) scale(1.1);
-        }
-        66% {
-          transform: translate(-6%, -4%) scale(0.92);
-        }
-      }
-      .hero-beam {
-        position: absolute;
-        inset: -50% -20%;
-        background: linear-gradient(
-          115deg,
-          transparent 40%,
-          rgba(225, 224, 204, 0.05) 48%,
-          rgba(225, 224, 204, 0.09) 50%,
-          rgba(225, 224, 204, 0.05) 52%,
-          transparent 60%
-        );
-        pointer-events: none;
-        animation: beamSweep 9s ease-in-out infinite;
-      }
-      @keyframes beamSweep {
-        0%,
-        100% {
-          transform: translateX(-18%);
-        }
-        50% {
-          transform: translateX(18%);
-        }
-      }
-      .hero-gradient {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 30%, rgba(0, 0, 0, 0.55) 78%, rgba(0, 0, 0, 0.82));
-        pointer-events: none;
-      }
-      .hero-content {
-        position: relative;
-        z-index: 5;
-        padding: 100px 20px 36px;
-        display: grid;
-        gap: 28px;
-      }
-      @media (min-width: 900px) {
-        .hero-content {
-          grid-template-columns: 8fr 4fr;
-          align-items: end;
-          padding: 0 40px 56px;
-        }
-      }
-      .hero-name {
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 0.88;
-        color: var(--cream);
-        font-size: clamp(3rem, 13vw, 9rem);
-      }
-      .hero-roles {
-        margin-top: 18px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: clamp(0.85rem, 1.6vw, 1.1rem);
-        font-weight: 700;
-        color: var(--gray-400);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-      .role-cycler {
-        position: relative;
-        display: inline-block;
-        height: 1.3em;
-        min-width: 8ch;
-        color: var(--cream);
-      }
-      .role-word {
-        position: absolute;
-        left: 0;
-        top: 0;
-        opacity: 0;
-        transform: translateY(8px);
-        transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-        white-space: nowrap;
-      }
-      .role-word.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .hero-side {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-      .hero-desc {
-        color: var(--cream-faint);
-        font-size: clamp(0.8rem, 1.1vw, 0.95rem);
-        line-height: 1.55;
-        max-width: 380px;
-      }
-      .hero-ctas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .btn-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--cream-2);
-        color: #000;
-        border-radius: 999px;
-        padding: 6px 6px 6px 20px;
-        font-weight: 700;
-        font-size: 0.85rem;
-        transition: gap 0.25s var(--ease);
-      }
-      .btn-pill:hover {
-        gap: 16px;
-      }
-      .btn-circle {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: #000;
-        color: var(--cream);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: transform 0.25s var(--ease);
-      }
-      .btn-pill:hover .btn-circle {
-        transform: scale(1.1);
-      }
-      .btn-outline {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid var(--cream-border);
-        color: var(--cream);
-        border-radius: 999px;
-        padding: 9px 20px;
-        font-weight: 700;
-        font-size: 0.85rem;
-        transition: border-color 0.2s, background 0.2s;
-      }
-      .btn-outline:hover {
-        border-color: var(--cream);
-        background: rgba(225, 224, 204, 0.06);
-      }
-      .scroll-cue {
-        position: absolute;
-        right: 24px;
-        bottom: 24px;
-        z-index: 5;
-        font-size: 10px;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--gray-500);
-        display: none;
-        writing-mode: vertical-rl;
-      }
-      @media (min-width: 900px) {
-        .scroll-cue {
-          display: block;
-        }
-      }
-
-      /* ================= SECTION SHARED ================= */
-      section {
-        position: relative;
-        background: var(--black);
-      }
-      .section-pad {
-        padding: 84px 0;
-      }
-      .eyebrow {
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--gold);
-        margin-bottom: 14px;
-        text-align: center;
-      }
-      .section-heading {
-        text-align: center;
-        max-width: 780px;
-        margin: 0 auto;
-        font-size: clamp(1.5rem, 4vw, 2.6rem);
-        line-height: 1.15;
-        font-weight: 700;
-      }
-      .section-heading em {
-        font-family: var(--serif);
-        font-style: italic;
-        font-weight: 400;
-        color: var(--cream-2);
-      }
-
-      /* ================= STATS ================= */
-      .stats-strip {
-        border-top: 1px solid var(--cream-border);
-        border-bottom: 1px solid var(--cream-border);
-        padding: 36px 0;
-      }
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
-        text-align: center;
-      }
-      @media (min-width: 768px) {
-        .stats-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-      }
-      .stat-num {
-        font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-        font-weight: 800;
-        color: var(--cream);
-      }
-      .stat-label {
-        margin-top: 6px;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--gray-500);
-      }
-
-      /* ================= ABOUT ================= */
-      .about-card {
-        background: var(--card-1);
-        border-radius: 24px;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 56px 24px;
-        text-align: center;
-        border: 1px solid var(--cream-border);
-      }
-      .about-body {
-        margin-top: 28px;
-        max-width: 640px;
-        margin-left: auto;
-        margin-right: auto;
-        text-align: left;
-        color: var(--gray-400);
-        font-size: 0.95rem;
-        line-height: 1.75;
-      }
-      .about-word {
-        opacity: 0.25;
-        transition: opacity 0.4s linear;
-      }
-      .about-word.lit {
-        opacity: 1;
-        color: var(--cream);
-      }
-
-      /* ================= EXPERIENCE ================= */
-      .timeline {
-        max-width: 820px;
-        margin: 56px auto 0;
-        position: relative;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 7px;
-        top: 6px;
-        bottom: 6px;
-        width: 1px;
-        background: var(--cream-border);
-      }
-      @media (min-width: 640px) {
-        .timeline::before {
-          left: 9px;
-        }
-      }
-      .tl-item {
-        position: relative;
-        padding-left: 32px;
-        padding-bottom: 42px;
-      }
-      .tl-item:last-child {
-        padding-bottom: 0;
-      }
-      .tl-dot {
-        position: absolute;
-        left: 0;
-        top: 4px;
-        width: 15px;
-        height: 15px;
-        border-radius: 50%;
-        background: var(--card-3);
-        border: 1px solid var(--cream-border);
-      }
-      .tl-item.current .tl-dot {
-        background: var(--gold);
-        border-color: var(--gold);
-        box-shadow: 0 0 0 4px rgba(205, 178, 106, 0.15);
-      }
-      @media (min-width: 640px) {
-        .tl-item {
-          padding-left: 40px;
-        }
-        .tl-dot {
-          width: 19px;
-          height: 19px;
-        }
-      }
-      .tl-head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-        margin-bottom: 6px;
-      }
-      .tl-role {
-        font-size: 1.05rem;
-        font-weight: 800;
-        color: var(--cream);
-      }
-      .tl-date {
-        font-size: 11px;
-        color: var(--gray-500);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-      }
-      .tl-org {
-        font-size: 0.85rem;
-        color: var(--gray-400);
-        margin-bottom: 8px;
-      }
-      .tl-org b {
-        color: var(--cream-2);
-        font-weight: 700;
-      }
-      .tl-desc {
-        font-size: 0.88rem;
-        color: var(--gray-400);
-        line-height: 1.6;
-        max-width: 620px;
-      }
-      .pill-tag {
-        display: inline-block;
-        margin-top: 10px;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--gold);
-        border: 1px solid rgba(205, 178, 106, 0.35);
-        border-radius: 999px;
-        padding: 3px 10px;
-      }
-
-      /* ================= ACHIEVEMENTS ================= */
-      .ach-grid {
-        margin-top: 48px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      @media (min-width: 640px) {
-        .ach-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (min-width: 1000px) {
-        .ach-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-      .ach-card {
-        background: var(--card-3);
-        border-radius: 16px;
-        padding: 22px;
-        border: 1px solid var(--cream-border);
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        transition: transform 0.35s var(--ease), border-color 0.3s, background 0.3s;
-      }
-      .ach-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(225, 224, 204, 0.3);
-        background: #212121;
-      }
-      .ach-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .ach-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: rgba(225, 224, 204, 0.07);
-        border: 1px solid var(--cream-border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        flex-shrink: 0;
-      }
-      .ach-num {
-        font-size: 11px;
-        font-weight: 800;
-        color: var(--gray-500);
-        letter-spacing: 0.04em;
-      }
-      .ach-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-      .ach-badge.gold {
-        color: var(--gold);
-      }
-      .ach-badge.silver {
-        color: var(--silver);
-      }
-      .ach-badge.plain {
-        color: var(--gray-400);
-      }
-      .ach-title {
-        font-size: 1.05rem;
-        font-weight: 800;
-        color: var(--cream);
-      }
-      .ach-event {
-        font-size: 0.8rem;
-        color: var(--gray-400);
-        margin-top: -6px;
-      }
-      .ach-checks {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        flex-grow: 1;
-      }
-      .ach-checks li {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        font-size: 0.78rem;
-        color: var(--gray-400);
-        line-height: 1.45;
-      }
-      .check-ic {
-        flex-shrink: 0;
-        margin-top: 3px;
-        color: #5fd48a;
-      }
-      .ach-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--cream-2);
-        margin-top: 4px;
-        padding-top: 12px;
-        border-top: 1px solid var(--cream-border);
-      }
-      .ach-link .arrow {
-        display: inline-block;
-        transform: rotate(-45deg);
-        transition: transform 0.25s var(--ease);
-      }
-      .ach-card:hover .ach-link .arrow {
-        transform: rotate(0deg);
-      }
-
-      /* ================= LEADERSHIP ================= */
-      .lead-grid {
-        margin-top: 48px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      @media (min-width: 900px) {
-        .lead-grid {
-          grid-template-columns: 1.1fr 1fr;
-        }
-      }
-      .lead-card {
-        background: var(--card-2);
-        border-radius: 20px;
-        border: 1px solid var(--cream-border);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .lead-photo {
-        position: relative;
-        height: 220px;
-        overflow: hidden;
-      }
-      .lead-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: grayscale(0.5) contrast(1.05) brightness(0.85);
-      }
-      .lead-photo::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 55%);
-      }
-      .lead-photo-cap {
-        position: absolute;
-        left: 20px;
-        bottom: 14px;
-        z-index: 2;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--cream-faint);
-      }
-      .lead-body {
-        padding: 26px 24px 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        flex-grow: 1;
-      }
-      .lead-role {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: var(--cream);
-      }
-      .lead-org {
-        font-size: 0.82rem;
-        color: var(--gray-400);
-      }
-      .lead-desc {
-        font-size: 0.88rem;
-        color: var(--gray-400);
-        line-height: 1.65;
-        flex-grow: 1;
-      }
-      .lead-metrics {
-        display: flex;
-        gap: 24px;
-        margin-top: 4px;
-      }
-      .lead-metric-num {
-        font-size: 1.3rem;
-        font-weight: 800;
-        color: var(--gold);
-      }
-      .lead-metric-label {
-        font-size: 10px;
-        color: var(--gray-500);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-      .lead-link {
-        margin-top: 6px;
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--cream-2);
-      }
-
-      /* ================= SKILLS ================= */
-      .skills-wrap {
-        margin-top: 40px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        max-width: 900px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .skill-chip {
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: var(--gray-400);
-        border: 1px solid var(--cream-border);
-        border-radius: 999px;
-        padding: 7px 16px;
-      }
-
-      /* ================= GALLERY ================= */
-      .gallery-grid {
-        margin-top: 48px;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        grid-auto-rows: 120px;
-        grid-auto-flow: dense;
-        gap: 8px;
-      }
-      @media (min-width: 640px) {
-        .gallery-grid {
-          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-          grid-auto-rows: 150px;
-          gap: 10px;
-        }
-      }
-      .gallery-item {
-        position: relative;
-        overflow: hidden;
-        border-radius: 10px;
-        cursor: pointer;
-        grid-row: span 1;
-        background: var(--card-2);
-      }
-      .gallery-item.portrait {
-        grid-row: span 2;
-      }
-      .gallery-item.wide {
-        grid-column: span 2;
-      }
-      .gallery-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        filter: grayscale(0.2) contrast(1.05) brightness(0.9);
-        transition: transform 0.6s var(--ease), filter 0.5s var(--ease);
-      }
-      .gallery-item::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 45%);
-        opacity: 0;
-        transition: opacity 0.3s;
-        pointer-events: none;
-      }
-      .gallery-item::before {
-        content: "⤢";
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.5);
-        color: var(--cream);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        opacity: 0;
-        transform: scale(0.7);
-        transition: opacity 0.3s, transform 0.3s;
-        z-index: 1;
-      }
-      .gallery-item:hover img {
-        transform: scale(1.08);
-        filter: grayscale(0) contrast(1.08) brightness(1);
-      }
-      .gallery-item:hover::after,
-      .gallery-item:hover::before {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        background: rgba(0, 0, 0, 0.94);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s var(--ease);
-      }
-      .lightbox.open {
-        opacity: 1;
-        visibility: visible;
-      }
-      .lightbox img {
-        max-width: min(90vw, 1100px);
-        max-height: 84vh;
-        border-radius: 10px;
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-        transform: scale(0.96);
-        transition: transform 0.3s var(--ease);
-      }
-      .lightbox.open img {
-        transform: scale(1);
-      }
-      .lightbox-btn {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: rgba(225, 224, 204, 0.08);
-        border: 1px solid var(--cream-border);
-        color: var(--cream);
-        font-size: 18px;
-        cursor: pointer;
-        transition: background 0.2s, border-color 0.2s;
-      }
-      .lightbox-btn:hover {
-        background: rgba(225, 224, 204, 0.16);
-        border-color: rgba(225, 224, 204, 0.35);
-      }
-      .lightbox-close {
-        top: 20px;
-        right: 20px;
-      }
-      .lightbox-prev {
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-      .lightbox-next {
-        right: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-      .lightbox-count {
-        position: absolute;
-        bottom: 22px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 12px;
-        letter-spacing: 0.06em;
-        color: var(--gray-400);
-      }
-      @media (max-width: 640px) {
-        .lightbox-btn {
-          width: 36px;
-          height: 36px;
-          font-size: 15px;
-        }
-        .lightbox-prev {
-          left: 8px;
-        }
-        .lightbox-next {
-          right: 8px;
-        }
-      }
-
-      /* ================= CONTACT / FOOTER ================= */
-      .contact-frame {
-        margin: 0 16px 16px;
-        border-radius: 24px;
-        background: radial-gradient(circle at 30% 20%, #17170f 0%, #000 60%), #000;
-        border: 1px solid var(--cream-border);
-        padding: 72px 24px;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-      }
-      @media (min-width: 768px) {
-        .contact-frame {
-          margin: 0 24px 24px;
-          padding: 96px 24px;
-        }
-      }
-      .contact-heading {
-        font-size: clamp(1.8rem, 5vw, 3.4rem);
-        font-weight: 800;
-        line-height: 1.08;
-        max-width: 700px;
-        margin: 0 auto;
-        position: relative;
-        z-index: 2;
-      }
-      .contact-heading em {
-        font-family: var(--serif);
-        font-style: italic;
-        font-weight: 400;
-        color: var(--cream-2);
-      }
-      .contact-ctas {
-        margin-top: 32px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        position: relative;
-        z-index: 2;
-      }
-      footer {
-        border-top: 1px solid var(--cream-border);
-        padding: 22px 24px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 0.78rem;
-        color: var(--gray-500);
-        max-width: var(--max);
-        margin: 0 auto;
-      }
-      footer a {
-        color: var(--gray-400);
-        transition: color 0.2s;
-      }
-      footer a:hover {
-        color: var(--cream);
-      }
-      .footer-socials {
-        display: flex;
-        gap: 18px;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ================= HERO ================= -->
-    <section class="hero-outer">
-      <div class="hero-frame" id="home">
-        <div class="hero-scrim"></div>
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-        <div class="hero-glow hero-glow-3"></div>
-        <div class="hero-beam"></div>
-        <div class="noise-overlay"></div>
-        <div class="hero-gradient"></div>
-
-        <nav class="navbar">
-          <ul>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#achievements" class="nav-link">Achievements</a></li>
-            <li><a href="#leadership" class="nav-link">Leadership</a></li>
-            <li><a href="#gallery" class="nav-link">Gallery</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="hero-content">
-          <div>
-            <h1 class="hero-name">
-              <span class="line-clip"><span class="line-inner" style="animation-delay:.15s">PHU</span></span>
-              <span class="line-clip"><span class="line-inner" style="animation-delay:.32s">QUACH</span></span>
-            </h1>
-            <p class="hero-roles">
-              I am a
-              <span class="role-cycler">
-                <span class="role-word active">Founder</span>
-                <span class="role-word">AI Engineer</span>
-                <span class="role-word">Builder</span>
-              </span>
-            </p>
-          </div>
-
-          <div class="hero-side">
-            <p class="hero-desc">
-              CS @ CSULB, ML specialization. Co-founder building agentic AI, AI Software
-              Engineer at Fetch.ai, and a 7× hackathon &amp; datathon winner who ships fast
-              and leads the communities he builds in.
-            </p>
-            <div class="hero-ctas">
-              <a class="btn-pill" href="resume/Phu_Quach_Resume.pdf" download>
-                Download Resume
-                <span class="btn-circle">&#8595;</span>
-              </a>
-              <a class="btn-outline" href="https://www.linkedin.com/in/quachthienphu/" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="btn-outline" href="https://github.com/quachphu" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-cue">Scroll to explore</div>
-      </div>
-    </section>
-
-    <!-- ================= STATS ================= -->
-    <section class="stats-strip">
-      <div class="container stats-grid">
-        <div class="reveal">
-          <div class="stat-num">7×</div>
-          <div class="stat-label">Hackathon &amp; Datathon Wins</div>
-        </div>
-        <div class="reveal">
-          <div class="stat-num">14+</div>
-          <div class="stat-label">Awards &amp; Recognitions</div>
-        </div>
-        <div class="reveal">
-          <div class="stat-num">$11K+</div>
-          <div class="stat-label">Raised Directing BeachHacks</div>
-        </div>
-        <div class="reveal">
-          <div class="stat-num">20+</div>
-          <div class="stat-label">Teammates Led</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section class="section-pad" id="about">
-      <div class="container">
-        <p class="eyebrow">Founder / AI Engineer / Builder</p>
-        <div class="about-card">
-          <h2 class="section-heading js-split">
-            I'm Phu Quach — <em>a founder who builds first and explains later.</em> I turn ideas into shipped products, usually in a weekend.
-          </h2>
-          <p class="about-body js-scroll-words">
-            I'm a Computer Science student at Cal State Long Beach with a Machine Learning
-            specialization, currently co-founding an AI startup and working as an AI Software
-            Engineer at Fetch.ai. Across seven hackathon and datathon wins and fourteen-plus
-            awards, I've learned one thing: the fastest way to understand a problem is to ship
-            something that solves it. When I'm not writing code, I'm directing BeachHacks or
-            growing CSULB's ACM community as Vice President.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="section-pad" id="experience">
-      <div class="container">
-        <p class="eyebrow">Experience</p>
-        <h2 class="section-heading js-split">Where I've <em>built, researched,</em> and led.</h2>
-
-        <div class="timeline">
-          <div class="tl-item current reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Founder</span>
-              <span class="tl-date">Jan 2026 — Present</span>
-            </div>
-            <p class="tl-org"><b>Tabescere</b> · Self-employed · San Francisco Bay Area</p>
-            <p class="tl-desc">
-              AI agent that learns and executes workflows across any software on your
-              computer, even apps it has never seen before — letting anyone automate their
-              entire desktop and build workflows across any application using natural
-              language or demonstration.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">AI Software Engineer</span>
-              <span class="tl-date">May 2026 — Aug 2026</span>
-            </div>
-            <p class="tl-org"><b>Fetch.ai</b> · Internship · United States</p>
-            <p class="tl-desc">
-              Building autonomous AI agents on the uAgents framework and the ASI:One platform.
-            </p>
-          </div>
-
-          <div class="tl-item current reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">AI &amp; Machine Learning Fellow</span>
-              <span class="tl-date">Mar 2026 — Present</span>
-            </div>
-            <p class="tl-org"><b>Break Through Tech</b> · Contract · Remote</p>
-            <p class="tl-desc">
-              Selected AI/ML fellow contributing to applied machine learning projects with
-              academic and industry mentorship.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Software Engineer</span>
-              <span class="tl-date">May 2025 — Aug 2025</span>
-            </div>
-            <p class="tl-org"><b>CodeDay</b> · Internship · Remote</p>
-            <p class="tl-desc">
-              Building and maintaining data pipelines with Dagster to orchestrate ETL
-              workflows.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">AI Researcher</span>
-              <span class="tl-date">Jul 2024 — Dec 2025</span>
-            </div>
-            <p class="tl-org"><b>California State University, Long Beach</b> · Part-time · On-site</p>
-            <p class="tl-desc">
-              Researching agentic AI systems and computer vision; extending multi-agent
-              self-improvement architectures (CGEV) fine-tuned on PubMedQA.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Software Engineer</span>
-              <span class="tl-date">Jan 2026 — Apr 2026</span>
-            </div>
-            <p class="tl-org"><b>ThinkNeuro, LLC</b> · Internship</p>
-            <p class="tl-desc">Built full-stack applications end-to-end, from UI to backend services.</p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Software Engineer Lead</span>
-              <span class="tl-date">Jul 2025 — Jan 2026</span>
-            </div>
-            <p class="tl-org"><b>Grow with Google Scholar</b> · Apprenticeship · Remote</p>
-            <p class="tl-desc">
-              Selected Google apprenticeship scholar; led a team through a software engineering
-              curriculum and capstone project.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Vice President</span>
-              <span class="tl-date">Jun 2024 — May 2025</span>
-            </div>
-            <p class="tl-org"><b>ACM at CSULB</b> · Seasonal · California</p>
-            <p class="tl-desc">
-              Leading CSULB's computer science community — workshops, technical talks, and
-              industry connections for hundreds of members.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <div class="tl-head">
-              <span class="tl-role">Hackathon Director</span>
-              <span class="tl-date">Sep 2024 — Apr 2025</span>
-            </div>
-            <p class="tl-org"><b>BeachHacks</b> · Part-time · Long Beach, CA</p>
-            <p class="tl-desc">
-              Secured $11,000+ in funding and 10+ sponsors; led a 20+ person team to build the
-              largest hackathon in Long Beach.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ACHIEVEMENTS ================= -->
-    <section class="section-pad" id="achievements" style="background:var(--card-1);">
-      <div class="bg-noise"></div>
-      <div class="container" style="position:relative;z-index:1;">
-        <p class="eyebrow">Achievements</p>
-        <h2 class="section-heading js-split">7× hackathon winner. <em>14+ recognitions.</em> Still counting.</h2>
-
-        <div class="ach-grid">
-          <a class="ach-card reveal" href="https://github.com/quachphu/VoiceBridge" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">01</span></div>
-            <span class="ach-badge gold">1st Place</span>
-            <span class="ach-title">VoiceBridge</span>
-            <span class="ach-event">USC AI Hackathon</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice control &amp; desktop automation</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Won Dain's Challenge track</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/NeuroFlow" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">02</span></div>
-            <span class="ach-badge gold">1st Place</span>
-            <span class="ach-title">NeuroFlow</span>
-            <span class="ach-event">BeachHacks — Fetch.ai Track</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Multi-agent study companion</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Built on Fetch.ai uAgents</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/UCSD-HACKATHON" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">03</span></div>
-            <span class="ach-badge gold">1st Place</span>
-            <span class="ach-title">AgenticHire</span>
-            <span class="ach-event">Diamond Hacks, UCSD — Fetch.ai Prize</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Solo build, hiring pipeline automation</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Fetch.ai uAgents framework</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/ple0309/CloudHacks-UCI-2026" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🥇</span><span class="ach-num">04</span></div>
-            <span class="ach-badge gold">1st Place</span>
-            <span class="ach-title">Mindfulness AI</span>
-            <span class="ach-event">AWS Cloud Hackathon, UC Irvine</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI wellness app built on AWS</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Shipped solo in 24 hours</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/MealBreakAnalysis" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🥈</span><span class="ach-num">05</span></div>
-            <span class="ach-badge silver">2nd Place</span>
-            <span class="ach-title">CA Labor Code § 512(a)</span>
-            <span class="ach-event">California Business Datathon, LMU</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Analyzed 25,052 employee shifts</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Flagged $232,401 in exposure</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/NovaAI" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🏅</span><span class="ach-num">06</span></div>
-            <span class="ach-badge plain">Best Use — blackboard.io (MLH)</span>
-            <span class="ach-title">Nova AI</span>
-            <span class="ach-event">HackTech, Caltech</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice-first desktop automation agent</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>MLH award winner</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://www.youtube.com/watch?v=iNmtACOn_JM&t=2s" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🏅</span><span class="ach-num">07</span></div>
-            <span class="ach-badge plain">Best Use — Remy</span>
-            <span class="ach-title">Planforce</span>
-            <span class="ach-event">MindStudio</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI planning tool</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Built on the MindStudio platform</li>
-            </ul>
-            <span class="ach-link">Watch demo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/VoiceBridge" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">✨</span><span class="ach-num">08</span></div>
-            <span class="ach-badge gold">Top 3 Finalist</span>
-            <span class="ach-title">Sunstone Innovation Challenge</span>
-            <span class="ach-event">2026 · $5,000 Funding Accelerator</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Top 3 of the full cohort</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>$5,000 funding accelerator</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://warehouse-rl.netlify.app/" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🏆</span><span class="ach-num">09</span></div>
-            <span class="ach-badge plain">Top 14 of 71+</span>
-            <span class="ach-title">Warehouse AI</span>
-            <span class="ach-event">YC HUD Frontier/RSI RL Hackathon</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>RL system for warehouse operations</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Top 14 of 71+ submissions</li>
-            </ul>
-            <span class="ach-link">View site <span class="arrow">→</span></span>
-          </a>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/Apex-AI" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">📞</span><span class="ach-num">10</span></div>
-            <span class="ach-badge plain">YC Follow-up</span>
-            <span class="ach-title">Apex AI</span>
-            <span class="ach-event">YC Call My Agent Hackathon</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>AI calling agent</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Follow-up from YC Partner David Lieb</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-
-          <div class="ach-card reveal">
-            <div class="ach-top"><span class="ach-icon">🎙️</span><span class="ach-num">11</span></div>
-            <span class="ach-badge plain">Sponsor Follow-up</span>
-            <span class="ach-title">VoiceShield Forge</span>
-            <span class="ach-event">YC Voice Agents Hackathon</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Voice security agent</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Personal follow-up from the sponsor company</li>
-            </ul>
-          </div>
-
-          <a class="ach-card reveal" href="https://github.com/quachphu/Autonomous-Healthcare-Hackathon" target="_blank" rel="noopener">
-            <div class="ach-top"><span class="ach-icon">🩺</span><span class="ach-num">12</span></div>
-            <span class="ach-badge plain">Notable Recognition</span>
-            <span class="ach-title">Materna</span>
-            <span class="ach-event">Legion Health, Cursor, xAI Hackathon</span>
-            <ul class="ach-checks">
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Autonomous maternal health voice agent</li>
-              <li><svg class="check-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Coffee chat with a YC-backed CTO</li>
-            </ul>
-            <span class="ach-link">View repo <span class="arrow">→</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= LEADERSHIP ================= -->
-    <section class="section-pad" id="leadership">
-      <div class="container">
-        <p class="eyebrow">Leadership</p>
-        <h2 class="section-heading js-split">Building <em>communities,</em> not just products.</h2>
-
-        <div class="lead-grid">
-          <div class="lead-card reveal">
-            <div class="lead-photo">
-              <img src="photo/IMG_0111.jpg" alt="BeachHacks organizing team on the CSULB campus steps" />
-              <span class="lead-photo-cap">BeachHacks organizing team · Long Beach, CA</span>
-            </div>
-            <div class="lead-body">
-              <span class="lead-role">Hackathon Director</span>
-              <span class="lead-org">BeachHacks · Sep 2024 — Apr 2025</span>
-              <p class="lead-desc">
-                Directed CSULB's flagship hackathon from the ground up — sponsor outreach,
-                budget, logistics, and a 20+ person organizing team — to build the largest
-                hackathon in Long Beach.
-              </p>
-              <div class="lead-metrics">
-                <div>
-                  <div class="lead-metric-num">$11K+</div>
-                  <div class="lead-metric-label">Raised</div>
-                </div>
-                <div>
-                  <div class="lead-metric-num">10+</div>
-                  <div class="lead-metric-label">Sponsors</div>
-                </div>
-                <div>
-                  <div class="lead-metric-num">20+</div>
-                  <div class="lead-metric-label">Team Led</div>
-                </div>
-              </div>
-              <a class="lead-link" href="https://beachhacks.com/" target="_blank" rel="noopener">beachhacks.com →</a>
-            </div>
-          </div>
-
-          <div class="lead-card reveal">
-            <div class="lead-body" style="padding-top:26px;">
-              <span class="lead-role">Vice President</span>
-              <span class="lead-org">ACM at California State University, Long Beach · Jun 2024 — May 2025</span>
-              <p class="lead-desc">
-                Leading CSULB's largest computer science community — organizing technical
-                workshops, speaker events, and industry connections that reach hundreds of
-                students each semester.
-              </p>
-              <div class="lead-metrics">
-                <div>
-                  <div class="lead-metric-num">100s</div>
-                  <div class="lead-metric-label">Members Reached</div>
-                </div>
-                <div>
-                  <div class="lead-metric-num">1 yr</div>
-                  <div class="lead-metric-label">In Office</div>
-                </div>
-              </div>
-              <a class="lead-link" href="https://csulb.acm.org/" target="_blank" rel="noopener">csulb.acm.org →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="skills-wrap">
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">TypeScript</span>
-          <span class="skill-chip">C / C++</span>
-          <span class="skill-chip">Go</span>
-          <span class="skill-chip">LangChain / LangGraph</span>
-          <span class="skill-chip">uAgents (Fetch.ai)</span>
-          <span class="skill-chip">PyTorch</span>
-          <span class="skill-chip">RAG · Vector Search</span>
-          <span class="skill-chip">Dagster</span>
-          <span class="skill-chip">Docker · Kubernetes</span>
-          <span class="skill-chip">AWS</span>
-          <span class="skill-chip">PostgreSQL · MongoDB</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= GALLERY ================= -->
-    <section class="section-pad" id="gallery" style="background:var(--card-1);">
-      <div class="bg-noise"></div>
-      <div class="container" style="position:relative;z-index:1;">
-        <p class="eyebrow">The Grind</p>
-        <h2 class="section-heading js-split">Four years of <em>hackathons, builds,</em> and the people along the way.</h2>
-
-        <div class="gallery-grid" id="galleryGrid">
-          <div class="gallery-item reveal portrait" data-index="0">
-            <img src="gallery/thumbs/gallery-01.jpg" data-full="gallery/full/gallery-01.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="1">
-            <img src="gallery/thumbs/gallery-02.jpg" data-full="gallery/full/gallery-02.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="2">
-            <img src="gallery/thumbs/gallery-03.jpg" data-full="gallery/full/gallery-03.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="3">
-            <img src="gallery/thumbs/gallery-04.jpg" data-full="gallery/full/gallery-04.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="4">
-            <img src="gallery/thumbs/gallery-05.jpg" data-full="gallery/full/gallery-05.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="5">
-            <img src="gallery/thumbs/gallery-06.jpg" data-full="gallery/full/gallery-06.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="6">
-            <img src="gallery/thumbs/gallery-07.jpg" data-full="gallery/full/gallery-07.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="7">
-            <img src="gallery/thumbs/gallery-08.jpg" data-full="gallery/full/gallery-08.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="8">
-            <img src="gallery/thumbs/gallery-09.jpg" data-full="gallery/full/gallery-09.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="9">
-            <img src="gallery/thumbs/gallery-10.jpg" data-full="gallery/full/gallery-10.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="10">
-            <img src="gallery/thumbs/gallery-11.jpg" data-full="gallery/full/gallery-11.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="11">
-            <img src="gallery/thumbs/gallery-12.jpg" data-full="gallery/full/gallery-12.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="12">
-            <img src="gallery/thumbs/gallery-13.jpg" data-full="gallery/full/gallery-13.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="13">
-            <img src="gallery/thumbs/gallery-14.jpg" data-full="gallery/full/gallery-14.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="14">
-            <img src="gallery/thumbs/gallery-15.jpg" data-full="gallery/full/gallery-15.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="15">
-            <img src="gallery/thumbs/gallery-16.jpg" data-full="gallery/full/gallery-16.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="16">
-            <img src="gallery/thumbs/gallery-17.jpg" data-full="gallery/full/gallery-17.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="17">
-            <img src="gallery/thumbs/gallery-18.jpg" data-full="gallery/full/gallery-18.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="18">
-            <img src="gallery/thumbs/gallery-19.jpg" data-full="gallery/full/gallery-19.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="19">
-            <img src="gallery/thumbs/gallery-20.jpg" data-full="gallery/full/gallery-20.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="20">
-            <img src="gallery/thumbs/gallery-21.jpg" data-full="gallery/full/gallery-21.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="21">
-            <img src="gallery/thumbs/gallery-22.jpg" data-full="gallery/full/gallery-22.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="22">
-            <img src="gallery/thumbs/gallery-23.jpg" data-full="gallery/full/gallery-23.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="23">
-            <img src="gallery/thumbs/gallery-24.jpg" data-full="gallery/full/gallery-24.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="24">
-            <img src="gallery/thumbs/gallery-25.jpg" data-full="gallery/full/gallery-25.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="25">
-            <img src="gallery/thumbs/gallery-26.jpg" data-full="gallery/full/gallery-26.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="26">
-            <img src="gallery/thumbs/gallery-27.jpg" data-full="gallery/full/gallery-27.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="27">
-            <img src="gallery/thumbs/gallery-28.jpg" data-full="gallery/full/gallery-28.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="28">
-            <img src="gallery/thumbs/gallery-29.jpg" data-full="gallery/full/gallery-29.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="29">
-            <img src="gallery/thumbs/gallery-30.jpg" data-full="gallery/full/gallery-30.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="30">
-            <img src="gallery/thumbs/gallery-31.jpg" data-full="gallery/full/gallery-31.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="31">
-            <img src="gallery/thumbs/gallery-32.jpg" data-full="gallery/full/gallery-32.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="32">
-            <img src="gallery/thumbs/gallery-33.jpg" data-full="gallery/full/gallery-33.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="33">
-            <img src="gallery/thumbs/gallery-34.jpg" data-full="gallery/full/gallery-34.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="34">
-            <img src="gallery/thumbs/gallery-35.jpg" data-full="gallery/full/gallery-35.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal" data-index="35">
-            <img src="gallery/thumbs/gallery-36.jpg" data-full="gallery/full/gallery-36.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal" data-index="36">
-            <img src="gallery/thumbs/gallery-37.jpg" data-full="gallery/full/gallery-37.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="37">
-            <img src="gallery/thumbs/gallery-38.jpg" data-full="gallery/full/gallery-38.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="38">
-            <img src="gallery/thumbs/gallery-39.jpg" data-full="gallery/full/gallery-39.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="39">
-            <img src="gallery/thumbs/gallery-40.jpg" data-full="gallery/full/gallery-40.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="40">
-            <img src="gallery/thumbs/gallery-41.jpg" data-full="gallery/full/gallery-41.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal" data-index="41">
-            <img src="gallery/thumbs/gallery-42.jpg" data-full="gallery/full/gallery-42.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="42">
-            <img src="gallery/thumbs/gallery-43.jpg" data-full="gallery/full/gallery-43.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="43">
-            <img src="gallery/thumbs/gallery-44.jpg" data-full="gallery/full/gallery-44.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="44">
-            <img src="gallery/thumbs/gallery-45.jpg" data-full="gallery/full/gallery-45.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="45">
-            <img src="gallery/thumbs/gallery-46.jpg" data-full="gallery/full/gallery-46.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="46">
-            <img src="gallery/thumbs/gallery-47.jpg" data-full="gallery/full/gallery-47.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="47">
-            <img src="gallery/thumbs/gallery-48.jpg" data-full="gallery/full/gallery-48.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="48">
-            <img src="gallery/thumbs/gallery-49.jpg" data-full="gallery/full/gallery-49.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="49">
-            <img src="gallery/thumbs/gallery-50.jpg" data-full="gallery/full/gallery-50.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="50">
-            <img src="gallery/thumbs/gallery-51.jpg" data-full="gallery/full/gallery-51.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="51">
-            <img src="gallery/thumbs/gallery-52.jpg" data-full="gallery/full/gallery-52.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="52">
-            <img src="gallery/thumbs/gallery-53.jpg" data-full="gallery/full/gallery-53.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="53">
-            <img src="gallery/thumbs/gallery-54.jpg" data-full="gallery/full/gallery-54.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="54">
-            <img src="gallery/thumbs/gallery-55.jpg" data-full="gallery/full/gallery-55.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="55">
-            <img src="gallery/thumbs/gallery-56.jpg" data-full="gallery/full/gallery-56.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="56">
-            <img src="gallery/thumbs/gallery-57.jpg" data-full="gallery/full/gallery-57.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="57">
-            <img src="gallery/thumbs/gallery-58.jpg" data-full="gallery/full/gallery-58.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="58">
-            <img src="gallery/thumbs/gallery-59.jpg" data-full="gallery/full/gallery-59.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="59">
-            <img src="gallery/thumbs/gallery-60.jpg" data-full="gallery/full/gallery-60.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="60">
-            <img src="gallery/thumbs/gallery-61.jpg" data-full="gallery/full/gallery-61.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="61">
-            <img src="gallery/thumbs/gallery-62.jpg" data-full="gallery/full/gallery-62.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="62">
-            <img src="gallery/thumbs/gallery-63.jpg" data-full="gallery/full/gallery-63.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal wide" data-index="63">
-            <img src="gallery/thumbs/gallery-64.jpg" data-full="gallery/full/gallery-64.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="64">
-            <img src="gallery/thumbs/gallery-65.jpg" data-full="gallery/full/gallery-65.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="65">
-            <img src="gallery/thumbs/gallery-66.jpg" data-full="gallery/full/gallery-66.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="66">
-            <img src="gallery/thumbs/gallery-67.jpg" data-full="gallery/full/gallery-67.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-
-          <div class="gallery-item reveal portrait" data-index="67">
-            <img src="gallery/thumbs/gallery-68.jpg" data-full="gallery/full/gallery-68.jpg" alt="Phu Quach at a hackathon — building, competing, and networking" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-      <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
-      <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
-      <img id="lightboxImg" src="" alt="Enlarged hackathon photo" />
-      <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">›</button>
-      <span class="lightbox-count" id="lightboxCount"></span>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phu Quach</title>
+<meta name="description" content="Phu Quach. Founder, Builder, AI Engineer. Building Bartr, coming in 2027.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phu Quach">
+<meta property="og:description" content="Founder, Builder, AI Engineer. Building Bartr, coming in 2027.">
+<meta property="og:url" content="https://quachphu.github.io/phuquach/">
+<meta property="og:image" content="https://quachphu.github.io/phuquach/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://quachphu.github.io/phuquach/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f26625' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23ff9e62' d='M0 0h64L32 32z'/%3E%3Cpath fill='%23842604' d='M0 64h64L32 32z'/%3E%3Cpath fill='%23c24a12' d='M0 0v64l32-32z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>[hidden] { display: block !important; } .film .full, .menu { display: none !important; }</style></noscript>
+</head>
+<body>
+<header>
+  <a class="home" href="#intro">Phu Quach</a>
+  <button class="menu" aria-expanded="false">Menu</button>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#communities">Communities</a><a href="#grind">The grind</a><a href="#entrepreneurs">Entrepreneurs</a><a href="#spirit">My spirit</a>
+  </nav>
+</header>
+<main id="app">
+  <section id="intro" data-page="Introduction">
+    <div class="foam hero"><canvas aria-hidden="true"></canvas>
+      <img data-flat src="assets/img/yc-sign.jpg" width="1500" height="2000" fetchpriority="high" alt="Phu Quach sitting beside the Y Combinator sign in San Francisco">
+      <div class="say" data-flat>
+        <h1>Founder, Builder, AI&nbsp;Engineer</h1>
+        <p>Building Bartr, coming in 2027.</p>
+        <div class="btns"><a href="resume/Phu_Quach_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/quachthienphu/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/quachphu" target="_blank" rel="noopener">GitHub</a><a href="https://devpost.com/quachphuwork" target="_blank" rel="noopener">Devpost</a></div></div>
     </div>
-
-    <!-- ================= CONTACT ================= -->
-    <section id="contact" style="padding-top: 40px;">
-      <div class="contact-frame">
-        <div class="noise-overlay"></div>
-        <p class="eyebrow" style="position:relative;z-index:2;">Let's talk</p>
-        <h2 class="contact-heading">
-          Founder, AI engineer, builder — <em>always shipping the next thing.</em>
-        </h2>
-        <div class="contact-ctas">
-          <a class="btn-pill" href="resume/Phu_Quach_Resume.pdf" download>
-            Download Resume
-            <span class="btn-circle">&#8595;</span>
-          </a>
-          <a class="btn-outline" href="https://www.linkedin.com/in/quachthienphu/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn-outline" href="https://github.com/quachphu" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn-outline" href="https://devpost.com/quachphuwork" target="_blank" rel="noopener">Devpost</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© <span id="year"></span> Phu Quach. Built &amp; shipped by hand.</span>
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/quachthienphu/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/quachphu" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://devpost.com/quachphuwork" target="_blank" rel="noopener">Devpost</a>
-      </div>
-    </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // Smooth active-link highlighting
-      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
-      var sections = navLinks
-        .map(function (a) {
-          return document.querySelector(a.getAttribute("href"));
-        })
-        .filter(Boolean);
-
-      function onScrollNav() {
-        var y = window.scrollY + window.innerHeight * 0.35;
-        var current = sections[0];
-        sections.forEach(function (sec) {
-          if (sec.offsetTop <= y) current = sec;
-        });
-        navLinks.forEach(function (a) {
-          a.classList.toggle("active", document.querySelector(a.getAttribute("href")) === current);
-        });
-      }
-      window.addEventListener("scroll", onScrollNav, { passive: true });
-      onScrollNav();
-
-      // Gallery lightbox
-      (function () {
-        var items = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
-        if (!items.length) return;
-        var fulls = items.map(function (el) {
-          return el.querySelector("img").getAttribute("data-full");
-        });
-        var lightbox = document.getElementById("lightbox");
-        var lightboxImg = document.getElementById("lightboxImg");
-        var lightboxCount = document.getElementById("lightboxCount");
-        var current = 0;
-
-        function show(i) {
-          current = (i + fulls.length) % fulls.length;
-          lightboxImg.src = fulls[current];
-          lightboxCount.textContent = current + 1 + " / " + fulls.length;
-        }
-        function open(i) {
-          show(i);
-          lightbox.classList.add("open");
-          document.body.style.overflow = "hidden";
-        }
-        function close() {
-          lightbox.classList.remove("open");
-          document.body.style.overflow = "";
-        }
-
-        items.forEach(function (el, i) {
-          el.addEventListener("click", function () {
-            open(i);
-          });
-        });
-        document.getElementById("lightboxClose").addEventListener("click", close);
-        document.getElementById("lightboxPrev").addEventListener("click", function (e) {
-          e.stopPropagation();
-          show(current - 1);
-        });
-        document.getElementById("lightboxNext").addEventListener("click", function (e) {
-          e.stopPropagation();
-          show(current + 1);
-        });
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) close();
-        });
-        document.addEventListener("keydown", function (e) {
-          if (!lightbox.classList.contains("open")) return;
-          if (e.key === "Escape") close();
-          if (e.key === "ArrowLeft") show(current - 1);
-          if (e.key === "ArrowRight") show(current + 1);
-        });
-      })();
-
-      // Role cycler in hero
-      var roleWords = document.querySelectorAll(".role-word");
-      var roleIndex = 0;
-      if (roleWords.length) {
-        setInterval(function () {
-          roleWords[roleIndex].classList.remove("active");
-          roleIndex = (roleIndex + 1) % roleWords.length;
-          roleWords[roleIndex].classList.add("active");
-        }, 2200);
-      }
-
-      // Split headings into words for pull-up-on-scroll animation
-      document.querySelectorAll(".js-split").forEach(function (el) {
-        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-        var textNodes = [];
-        var node;
-        while ((node = walker.nextNode())) textNodes.push(node);
-
-        textNodes.forEach(function (tn) {
-          var words = tn.textContent.split(/(\s+)/);
-          var frag = document.createDocumentFragment();
-          words.forEach(function (w) {
-            if (/^\s+$/.test(w) || w === "") {
-              frag.appendChild(document.createTextNode(w));
-            } else {
-              var wrap = document.createElement("span");
-              wrap.className = "word-clip word-reveal";
-              var inner = document.createElement("span");
-              inner.className = "word-inner";
-              inner.textContent = w;
-              wrap.appendChild(inner);
-              frag.appendChild(wrap);
-            }
-          });
-          tn.parentNode.replaceChild(frag, tn);
-        });
-      });
-
-      // Stagger delay per word based on document order
-      document.querySelectorAll(".word-reveal").forEach(function (w, i) {
-        w.style.setProperty("--d", Math.min(i * 0.035, 0.6) + "s");
-      });
-
-      // Scroll-triggered reveal (headings + cards)
-      var revealTargets = document.querySelectorAll(".reveal, .word-reveal");
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-      );
-      revealTargets.forEach(function (t) {
-        io.observe(t);
-      });
-
-      // Progressive word-lit reveal for the About paragraph as it scrolls through view
-      var scrollWordsEl = document.querySelector(".js-scroll-words");
-      if (scrollWordsEl) {
-        var raw = scrollWordsEl.textContent;
-        scrollWordsEl.innerHTML = raw
-          .split(/(\s+)/)
-          .map(function (w) {
-            return /^\s+$/.test(w) || w === "" ? w : '<span class="about-word">' + w + "</span>";
-          })
-          .join("");
-        var aboutWords = scrollWordsEl.querySelectorAll(".about-word");
-
-        function litUpdate() {
-          var rect = scrollWordsEl.getBoundingClientRect();
-          var vh = window.innerHeight;
-          var start = vh * 0.85;
-          var end = vh * 0.25;
-          var total = aboutWords.length;
-          aboutWords.forEach(function (w, i) {
-            var wr = w.getBoundingClientRect();
-            var progress = (start - wr.top) / (start - end);
-            var wordProgress = i / total;
-            w.classList.toggle("lit", progress > wordProgress);
-          });
-        }
-        window.addEventListener("scroll", litUpdate, { passive: true });
-        window.addEventListener("resize", litUpdate);
-        litUpdate();
-      }
-    </script>
-  </body>
+    <div class="black-block">
+      <p>I learn by building. I’m curious about AI, robotics, and entrepreneurship, and I enjoy turning ideas into things that exist beyond a whiteboard. There’s always something new to explore, a problem to solve, or a product to ship. Build. Ship. Repeat.</p></div>
+    <div class="sect wins">
+      <h2>Highlights</h2>
+      <ul>
+        <li>
+          <h3>7 hackathon awards</h3>
+          <p>Including first place at USC and at AWS CloudHacks, UC Irvine</p></li>
+        <li>
+          <h3>$5,000 from Sunstone</h3>
+          <p>One of 4 finalists chosen to pitch from more than 40 startups</p></li>
+        <li>
+          <h3>10 AI agents deployed</h3>
+          <p>On the Agentverse marketplace during my Fetch.ai internship</p></li>
+        <li>
+          <h3>$11,000 raised</h3>
+          <p>For BeachHacks, the hackathon I directed in Long Beach</p></li></ul></div>
+    <div class="sect edu">
+      <h2>Education</h2><div>
+        <h3>California State University, Long Beach</h3>
+        <p>Honors B.S. in Computer Science, Artificial Intelligence specialization. GPA 3.8 / 4. Graduating May 2027.</p></div></div>
+  </section>
+  <section id="experience" data-page="Experience" hidden>
+    <div class="foam band"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>Experience</h1></div></div>
+    <div class="jobs">
+      <div class="index" role="group" aria-label="Jump to a role">
+        <button data-job="0">AI-Powered Contract Risk Assessment</button>
+        <button data-job="1">AI Engineer Intern</button>
+        <button data-job="2">AI Researcher, Honors Thesis</button>
+        <button data-job="3">Software Engineer Intern, ThinkNeuron LLC</button>
+        <button data-job="4">AI Researcher, Radiology</button>
+        <button data-job="5">Software Engineer Intern, CodeDay</button></div>
+      <div>
+        <article class="job" id="job0">
+          <h2>AI-Powered Contract Risk Assessment</h2>
+          <p class="who">Accenture × Break Through Tech<br>Fall 2026</p>
+          <ul>
+            <li>Improved macro average precision by 45.3% (0.408 to 0.593) and micro-F1 by 53.3% by fine-tuning and ensembling ModernBERT transformer models for multi-label classification across 41 legal clause categories.</li>
+            <li>Engineered an NLP preprocessing pipeline for 510 commercial contracts and 13,823 annotated spans, preserving 99.7% of labeled clauses through tokenizer-aligned overlapping chunking and contract-level data partitioning.</li>
+            <li>Developed an explainable AI contract triage pipeline integrating transformer inference, evidence extraction, and rule-based risk scoring, achieving 85.4% priority agreement with a ground-truth-clause-based pipeline across 82 validation contracts.</li></ul>
+          <p class="tools">Python, PyTorch, ModernBERT, Hugging Face, Scikit-learn, Streamlit</p></article>
+        <article class="job" id="job1">
+          <h2>AI Engineer Intern</h2>
+          <p class="who">Fetch.ai<br>May to August 2026<br>San Jose, CA</p>
+          <ul>
+            <li>Developed and deployed 10 AI agents to the Agentverse marketplace, enabling discovery through ASI:One, by engineering multi-step workflows with LangGraph, LangChain Deep Agents, Claude, Google ADK, and Pydantic AI.</li>
+            <li>Enabled in-chat payments across all agents by integrating Stripe Checkout with Fetch’s Agent Payment Protocol, implementing server-side payment verification and persistent session management.</li>
+            <li>Onboarded 3 business customers to Fetch Business by configuring accounts, integrating AI agents into their operations, and resolving technical issues.</li></ul>
+        </article>
+        <article class="job" id="job2">
+          <h2>AI Researcher, Honors Thesis</h2>
+          <p class="who">California State University, Long Beach<br>February to December 2026<br>Advised by Ju Cheol Moon, PhD</p>
+          <h3>First semester: CGEV, checking a model’s reasoning</h3>
+          <ul>
+            <li>Raised accuracy on PubMedQA medical questions by 19.4 points over the SiriuS framework (50.6% to 70.0%) by replacing its single judge with three specialized verifiers for evidence, logic, and conclusion.</li>
+            <li>Designed a confidence gate that accepts, rejects, or marks each answer as uncertain, and a step-level critic that points to the exact step that failed.</li>
+            <li>Built the fine-tuning pipeline that turns verified answers into training data for five agents: the actor, three verifiers, and the critic.</li></ul>
+          <div class="links"><a href="https://github.com/quachphu/CGEV" target="_blank" rel="noopener">View the code</a></div>
+          <h3>Second semester: continual learning on mini-AGI</h3>
+          <ul>
+            <li>Improved LLM answer similarity to official policy text by 28% (0.54 to 0.69 cosine) on 400 questions by continually training an open-source 1.25B-parameter mixture-of-experts model in PyTorch on a single GPU.</li>
+            <li>Engineered a Python data pipeline that generated 10,500+ training Q&A pairs from 312 policy documents by automating web scraping, PDF/HTML parsing, deduplication, and question generation.</li>
+            <li>Developed a local RAG chatbot that ranks the correct policy document first for 86% of 3,603 test questions by building a BM25 search engine over 3,996 policy sections in Python.</li></ul>
+          <div class="links"><a href="https://github.com/quachphu/AGI-Research" target="_blank" rel="noopener">View the code</a></div>
+        </article>
+        <article class="job" id="job3">
+          <h2>Software Engineer Intern</h2>
+          <p class="who">ThinkNeuron LLC<br>January to April 2026</p>
+          <ul>
+            <li>Developed a custom website front-end using Next.js, React, and TypeScript, enhancing user experience with a dynamic interface and resulting in a 20% increase in user engagement metrics.</li>
+            <li>Developed a scalable Node.js application using server-side rendering (SSR) to manage high-traffic sessions, resulting in improved performance and data accuracy for over 100 concurrent users.</li></ul>
+        </article>
+        <article class="job" id="job4">
+          <h2>AI Researcher, Radiology</h2>
+          <p class="who">CSULB College of Engineering<br>July 2024 to December 2025<br>Long Beach, CA</p>
+          <ul>
+            <li>Implemented AI applications in radiology, leveraging SOTA deep learning techniques to automate imaging analysis and LLM-driven report generation, reducing manual review time by 50%.</li>
+            <li>Developed a CNN-based computer vision model for foot X-ray analysis, improving diagnostic accuracy by 80%, training on a 12 GB dataset with 12,000 medical images and fine-tuning state-of-the-art deep learning architectures.</li>
+            <li>Fine-tuned LLaMA3-8B with QLoRA and LoRA, adapter layers, and mixed-precision training, reducing trainable parameters to 3M from 8B, boosting accuracy by 8% on 1000+ PubMedQA questions.</li></ul>
+        </article>
+        <article class="job" id="job5">
+          <h2>Software Engineer Intern</h2>
+          <p class="who">CodeDay<br>October to December 2025<br>Remote</p>
+          <ul>
+            <li>Resolved TypeError bug in Dagster’s system (14.7K+ stars) affecting 4,300+ production users by refactoring Pydantic field validation logic and implementing default-factory handling, reducing configuration errors by 100%.</li>
+            <li>Implemented comprehensive test coverage with 9 regression tests covering edge cases for dict and list factory functions.</li></ul>
+          <div class="links"><a href="https://github.com/dagster-io/dagster/issues/31937" target="_blank" rel="noopener">View the issue on GitHub</a><a href="https://www.linkedin.com/posts/quachthienphu_solving-preserve-and-apply-defaultfactory-activity-7402151632437977088-Nn9Z" target="_blank" rel="noopener">Read the post on LinkedIn</a></div></article></div></div>
+  </section>
+  <section id="projects" data-page="Achievements and projects" hidden>
+    <div class="foam band"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>Achievements and projects</h1></div></div>
+    <div class="stack dark">
+      <h2>Y Combinator hackathons</h2>
+      <p>Built at YC, or at events and challenges run with YC companies.</p>
+      <div class="yc">
+        <details name="yc" open>
+          <summary>
+            <h2>Apex AI</h2><span>Call My Agent Hackathon, May 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/img/apex.jpg" style="object-position:50% 68%" alt="The Call My Agent Hackathon on screen at Y Combinator" loading="lazy">
+            <div><span class="prize">Personal follow-up from a YC partner</span>
+              <p class="lede">An AI receptionist that answers calls, qualifies leads, follows up by email, and takes payment.</p>
+              <p class="by">AgentPhone at Y Combinator. Sponsors include Google DeepMind, Stripe, and Browser Use</p>
+              <dl><div><dt>What it does</dt><dd>A local business uploads its leads and details. Apex makes and answers the calls, handles objections, books, sends a Stripe link, and remembers everything for the next call.</dd></div></dl>
+              <div class="links"><a href="https://youtu.be/bMP9iGPU7H0" target="_blank" rel="noopener" aria-label="Watch the demo: Apex AI">Watch the demo</a><a href="https://github.com/quachphu/Apex-AI" target="_blank" rel="noopener" aria-label="View the code: Apex AI">View the code</a></div></div></div></details>
+        <details name="yc">
+          <summary>
+            <h2>Materna</h2><span>Autonomous Healthcare Hackathon, June 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/img/materna.jpg" style="object-position:50% 66%" alt="The Autonomous Healthcare Hackathon opening, with the Legion Health team on stage" loading="lazy">
+            <div>
+              <p class="lede">A 45-second daily check-in for expecting mothers, using a webcam and a voice.</p>
+              <p class="by">Legion Health × The Atlas Network. Sponsors: xAI, Vercel, Cursor, Inngest</p>
+              <dl><div><dt>What it does</dt><dd>The webcam estimates heart and breathing rate without a wearable. A voice agent asks how she feels. If she says she’s in distress, it calls her emergency contact, and every session ends with a report for her care team.</dd></div><div><dt>Built with</dt><dd>Grok Voice, FastAPI, React, Twilio, OpenCV</dd></div></dl>
+              <div class="links"><a href="https://youtu.be/IOeiF4NbyQc" target="_blank" rel="noopener" aria-label="Watch the demo: Materna">Watch the demo</a><a href="https://github.com/quachphu/Autonomous-Healthcare-Hackathon" target="_blank" rel="noopener" aria-label="View the code: Materna">View the code</a></div></div></div></details>
+        <details name="yc">
+          <summary>
+            <h2>Warehouse AI</h2><span>HUD Frontier / RSI RL Environments Hackathon, June 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/gallery/thumbs/gallery-31.jpg" style="object-position:50% 50%" alt="Phu talking with a teammate at a hackathon" loading="lazy">
+            <div><span class="prize">Top 14 of 71</span>
+              <p class="lede">A simulated warehouse where robots learn to work together, used to test how well language models can coordinate them.</p>
+              <p class="by">HUD × Y Combinator. Sponsors include Anthropic, Google DeepMind, Modal, and Fireworks AI</p>
+              <dl><div><dt>What we built</dt><dd>A multi-agent simulation trained with PPO reinforcement learning, with six LLM coordinators benchmarked on HUD.</dd></div></dl>
+              <div class="links"><a href="https://youtu.be/BYLHFm-GFRs" target="_blank" rel="noopener" aria-label="Watch the demo: Warehouse AI">Watch the demo</a><a href="https://warehouse-rl.netlify.app/" target="_blank" rel="noopener" aria-label="Visit the site: Warehouse AI">Visit the site</a></div></div></div></details>
+        <details name="yc">
+          <summary>
+            <h2>Private Dining Finder</h2><span>Nowadays challenge, July 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/img/private-dining.jpg" style="object-position:50% 78%" alt="Phu beside the Y Combinator sign in San Francisco" loading="lazy">
+            <div>
+              <p class="lede">Finds a private room that really fits your group, and shows how much to trust every number.</p>
+              <p class="by">Nowadays, a Y Combinator company</p>
+              <dl><div><dt>What it does</dt><dd>Enter an address, a headcount, and a maximum commute. It ranks venues and labels each capacity and price, from confirmed by phone to not confirmed anywhere.</dd></div><div><dt>What came next</dt><dd>I developed it further as my project for CECS 451, Artificial Intelligence.</dd></div></dl>
+              <div class="links"><a href="https://youtu.be/Fx1vd5Y7TZE" target="_blank" rel="noopener" aria-label="Watch the demo: Private Dining Finder">Watch the demo</a><a href="https://youtu.be/1DjUHycWY70" target="_blank" rel="noopener" aria-label="See the class project: Private Dining Finder">See the class project</a><a href="https://github.com/quachphu/Private-Dining-Finder-Challenge" target="_blank" rel="noopener" aria-label="View the code: Private Dining Finder">View the code</a></div></div></div></details>
+        <details name="yc">
+          <summary>
+            <h2>Floodgate</h2><span>Own Your Intelligence Hackathon, September 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/img/floodgate.jpg" style="object-position:20% 50%" alt="Phu and teammates building Floodgate at Y Combinator" loading="lazy">
+            <div>
+              <p class="lede">A Chrome extension that asks one question before a page loads: is this a distraction from what I said I’m doing?</p>
+              <p class="by">Y Combinator with River AI, GBrain, Memorable, QM, Superset, and UFO</p>
+              <dl><div><dt>What we built</dt><dd>A small decision model trained on River AI, then a personal version trained on one person’s own browsing. Agreement with that person’s choices rose from about 66–69% to 77–80% on held-out pages.</dd></div><div><dt>Team</dt><dd>Five builders, one afternoon at YC.</dd></div></dl>
+              <div class="links"><a href="https://www.youtube.com/watch?v=HAqmeRNOy6g" target="_blank" rel="noopener" aria-label="Watch the demo: Floodgate">Watch the demo</a><a href="https://github.com/cyu60/floodgate" target="_blank" rel="noopener" aria-label="View the code: Floodgate">View the code</a></div></div></div></details>
+        <details name="yc">
+          <summary>
+            <h2>Handoff</h2><span>VibeCon SF, October 2026<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg></span></summary>
+          <div class="open">
+            <img src="assets/img/extra-10.jpg" style="object-position:50% 78%" alt="Phu at VibeCon SF, where Handoff was built" loading="lazy">
+            <div>
+              <p class="lede">An AI relocation autopilot. Tell it your move in one sentence, and five AI agents handle the rest.</p>
+              <p class="by">Emergent × Y Combinator. Partners: MongoDB, Claude, AWS</p>
+              <dl><div><dt>The problem</dt><dd>Moving isn’t one task. It’s five jobs due in the same few weeks: getting rid of furniture, booking haulers, giving notice to your old landlord, reviewing a new lease, and changing dozens of addresses.</dd></div><div><dt>What it does</dt><dd>Take a photo and it suggests keep, sell, or donate, with a price. It gathers quotes from local haulers, drafts the move-out notice, flags risky clauses in the new lease, and plans every deadline backward from move day.</dd></div><div><dt>How it’s different</dt><dd>You see every agent step live, with a receipt. Nothing is sent, booked, or paid without your approval. You sign; Handoff prepares.</dd></div><div><dt>Built with</dt><dd>Emergent, MongoDB Atlas, Voyage AI, Stripe, Claude, Gemini</dd></div></dl>
+              <div class="links"><a href="https://youtu.be/WY0BXM7uxyQ" target="_blank" rel="noopener" aria-label="Watch the demo: Handoff">Watch the demo</a><a href="https://github.com/quachphu/Emergent" target="_blank" rel="noopener" aria-label="View the code: Handoff">View the code</a></div></div></div></details></div></div>
+    <div class="stack">
+      <h2>Other hackathons</h2>
+      <p>Build with curiosity.</p>
+      <ul class="hacks">
+        <li><div>
+            <h3>Mindfulness AI</h3><span class="prize">1st place</span></div><div>
+            <p>A study platform for students with disabilities. Hold up any math problem and it reads it, explains it, and speaks the answer.</p>
+            <p class="by">AWS CloudHacks, UC Irvine, April 2026<br>AWS Cloud Club and AI@UCI</p>
+            <div class="links"><a href="https://youtu.be/eW_eWhd9e0A" target="_blank" rel="noopener" aria-label="Watch the demo: Mindfulness AI">Watch the demo</a><a href="https://github.com/ple0309/CloudHacks-UCI-2026" target="_blank" rel="noopener" aria-label="View the code: Mindfulness AI">View the code</a></div></div></li>
+        <li><div>
+            <h3>Nova AI</h3><span class="prize">Best Use of Backboard.io</span></div><div>
+            <p>A voice agent that runs your whole desktop: email, calendar, browser, and more.</p>
+            <p class="by">Hacktech, Caltech, April 2026<br>Major League Hacking prize</p>
+            <div class="links"><a href="https://novatechai.tech/" target="_blank" rel="noopener" aria-label="Visit the site: Nova AI">Visit the site</a><a href="https://github.com/quachphu/NovaAI" target="_blank" rel="noopener" aria-label="View the code: Nova AI">View the code</a></div></div></li>
+        <li><div>
+            <h3>AgenticHire</h3><span class="prize">1st, Fetch.ai track</span></div><div>
+            <p>Describe the team you need in one sentence and a pipeline of agents runs the hiring.</p>
+            <p class="by">DiamondHacks, UC San Diego, April 2026<br>Fetch.ai, Browser Use, and others</p>
+            <div class="links"><a href="https://youtu.be/81ZDAMTBrfw" target="_blank" rel="noopener" aria-label="Watch the demo: AgenticHire">Watch the demo</a><a href="https://github.com/quachphu/UCSD-HACKATHON" target="_blank" rel="noopener" aria-label="View the code: AgenticHire">View the code</a></div></div></li>
+        <li><div>
+            <h3>NeuroFlow</h3><span class="prize">1st, Fetch.ai track</span></div><div>
+            <p>A study companion for neurodivergent students that plans sessions around their classes and how they focus.</p>
+            <p class="by">BeachHacks, Long Beach, March 2026<br>Fetch.ai</p>
+            <div class="links"><a href="https://github.com/quachphu/NeuroFlow" target="_blank" rel="noopener" aria-label="View the code: NeuroFlow">View the code</a></div></div></li>
+        <li><div>
+            <h3>PlanForge</h3><span class="prize">Best Use of Remy</span></div><div>
+            <p>Creates a site plan and a construction cost estimate in about a minute.</p>
+            <p class="by">MindStudio Hackathon, May 2026<br>MindStudio</p>
+            <div class="links"><a href="https://www.youtube.com/watch?v=iNmtACOn_JM" target="_blank" rel="noopener" aria-label="Watch the demo: PlanForge">Watch the demo</a><a href="https://github.com/quachphu/PlanForge" target="_blank" rel="noopener" aria-label="View the code: PlanForge">View the code</a></div></div></li>
+        <li><div>
+            <h3>VoiceBridge</h3><span class="prize">1st place</span></div><div>
+            <p>Control a computer by voice, built for people who can’t easily use a mouse and keyboard.</p>
+            <p class="by">USC AI Hackathon<br>DAIN challenge</p>
+            <div class="links"><a href="https://www.youtube.com/watch?v=TNiw3K0_gpU" target="_blank" rel="noopener" aria-label="Watch the demo: VoiceBridge">Watch the demo</a><a href="https://github.com/quachphu/VoiceBridge" target="_blank" rel="noopener" aria-label="View the code: VoiceBridge">View the code</a></div></div></li>
+        <li><div>
+            <h3>Meal Break Analysis</h3><span class="prize">2nd place</span></div><div>
+            <p>Checked 25,052 work shifts against California Labor Code 512 and found $232,401 in exposure.</p>
+            <p class="by">LMU university datathon, April 2025</p>
+            <div class="links"><a href="https://github.com/quachphu/MealBreakAnalysis" target="_blank" rel="noopener" aria-label="View the code: Meal Break Analysis">View the code</a></div></div></li>
+        <li><div>
+            <h3>Frost</h3></div><div>
+            <p>A private browser that learns a task once, then repeats it without calling an AI model again.</p>
+            <p class="by">AGI Summit 2026 Hackathon, July 2026<br>BayAI Circle and Bay Forge. Sponsors: Runtype, InsForge, Cotal.ai</p>
+            <div class="links"><a href="https://github.com/quachphu/AGI-Hackathon" target="_blank" rel="noopener" aria-label="View the code: Frost">View the code</a></div></div></li>
+        <li><div>
+            <h3>VisualLabs</h3></div><div>
+            <p>Turns an idea into a finished short video ad, and tracks what every step costs.</p>
+            <p class="by">Harness Engineering Hack, AWS, June 2026<br>AWS, ClickHouse, Composio, Render, TrueFoundry, Pioneer, OpenUI, and others</p>
+            <div class="links"><a href="https://aws-hackathon-ulrh.onrender.com/" target="_blank" rel="noopener" aria-label="Visit the site: VisualLabs">Visit the site</a><a href="https://github.com/quachphu/AWS-Hackathon" target="_blank" rel="noopener" aria-label="View the code: VisualLabs">View the code</a></div></div></li>
+        <li><div>
+            <h3>Resolvo</h3></div><div>
+            <p>An on-call engineer that investigates an outage and tries a safe fix before anyone is woken up.</p>
+            <p class="by">YC × Hacktech challenge, Caltech, April 2026<br>Y Combinator challenge</p>
+            <div class="links"><a href="https://github.com/quachphu/Resolvo" target="_blank" rel="noopener" aria-label="View the code: Resolvo">View the code</a></div></div></li>
+        <li><div>
+            <h3>CrisisLine AI</h3></div><div>
+            <p>Answers crisis callers by voice or chat until a counselor is free, then hands over a summary.</p>
+            <p class="by">IrvineHacks, UC Irvine, February 2026<br>Sponsors include Qualcomm, First American, and Opennote</p>
+            <div class="links"><a href="https://devpost.com/software/crisisline-ai" target="_blank" rel="noopener" aria-label="Visit the site: CrisisLine AI">Visit the site</a><a href="https://github.com/quachphu/CrisisLineAI" target="_blank" rel="noopener" aria-label="View the code: CrisisLine AI">View the code</a></div></div></li>
+        <li><div>
+            <h3>PhishGuard</h3></div><div>
+            <p>Phishing detection tested against attackers who copy real pages, where most detectors fail.</p>
+            <p class="by">Datathon at the Beach, November 2026<br>CSULB</p>
+            <div class="links"><a href="https://github.com/quachphu/Datathon-at-the-Beach-2026" target="_blank" rel="noopener" aria-label="View the code: PhishGuard">View the code</a></div></div></li>
+        <li><div>
+            <h3>Gaucho Grubs</h3></div><div>
+            <p>Predicts dining hall wait times from live cameras and finds meals that fit your diet.</p>
+            <p class="by">SB Hacks XI, UC Santa Barbara</p>
+            <div class="links"><a href="https://www.youtube.com/watch?v=_7xOIJ-e7Bc" target="_blank" rel="noopener" aria-label="Watch the demo: Gaucho Grubs">Watch the demo</a><a href="https://github.com/quachphu/GauchoGrub-Dining" target="_blank" rel="noopener" aria-label="View the code: Gaucho Grubs">View the code</a></div></div></li></ul></div>
+  </section>
+  <section id="communities" data-page="My communities" hidden>
+    <div class="foam band"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>My communities</h1></div></div>
+    <div>
+      <article class="club">
+        <img src="assets/img/beachhacks-team.jpg" alt="The BeachHacks organizing team in front of the Walter Pyramid" style="object-position:50% 72%"><div>
+          <h2>BeachHacks</h2>
+          <p class="who">Hackathon Director<br>September 2024 to April 2025</p>
+          <p>I led the 20-person team behind the largest collegiate hackathon in Long Beach. We raised $11,000 from more than 10 industry partners.</p>
+          <div class="links"><a href="https://beachhacks.com/" target="_blank" rel="noopener">Visit BeachHacks</a></div></div></article>
+      <figure class="film">
+        <div class="screen">
+          <video class="loop" src="assets/video/beachhacks-loop.mp4" poster="assets/img/beachhacks-film.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <video class="full" src="assets/video/beachhacks.mp4" controls playsinline preload="none" aria-label="BeachHacks 8.0 film" hidden></video>
+          <button class="play"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12v40l32-20z"/></svg><span>Play the BeachHacks film<br>2 min 20 s, with sound</span></button></div>
+        <figcaption>
+          <p>BeachHacks 8.0, from the first check-in to the last demo. Filmed by Clinton Bennett, Jacob Chavez, and Savannah Gasca.</p>
+          <div class="links"><a href="https://www.linkedin.com/posts/quachthienphu_activity-7337521524624474112-a2G3" target="_blank" rel="noopener">See the post on LinkedIn</a></div></figcaption>
+      </figure>
+      <article class="club">
+        <img src="assets/gallery/full/gallery-35.jpg" alt="Phu Quach on the steps of the Walter Pyramid at Cal State Long Beach" style="object-position:50% 34%"><div>
+          <h2>ACM at CSULB</h2>
+          <p class="who">Vice President<br>June 2024 to May 2025</p>
+          <p>I helped run the campus’s largest computer science community, with technical workshops, speaker events, and introductions to industry for hundreds of students each semester.</p>
+          <div class="links"><a href="https://csulb.acm.org/" target="_blank" rel="noopener">Visit ACM at CSULB</a></div></div></article></div>
+  </section>
+  <section id="grind" data-page="The grind" hidden>
+    <div class="foam band"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>The grind</h1>
+        <p>Hackathons, demos, long nights, and the people I built with.</p></div></div>
+    <div class="wall" data-photos>
+      <button data-full="assets/img/extra-11.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-11.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/img/extra-10.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-10.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/img/extra-09.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-09.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/img/extra-04.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-04.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.501" loading="lazy"></button>
+      <button data-full="assets/img/extra-03.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-03.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.501" loading="lazy"></button>
+      <button data-full="assets/img/extra-02.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-02.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.501" loading="lazy"></button>
+      <button data-full="assets/img/extra-05.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-05.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/img/extra-06.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-06.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/img/extra-01.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-01.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.501" loading="lazy"></button>
+      <button data-full="assets/img/extra-08.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-08.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/img/extra-07.jpg" aria-label="Open photo">
+        <img src="assets/img/extra-07.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-01.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-01.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.667" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-02.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-02.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-03.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-03.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-04.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-04.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-05.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-05.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-06.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-06.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-07.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-07.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-08.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-08.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-09.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-09.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.499" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-14.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-14.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-15.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-15.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-17.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-17.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-18.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-18.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-19.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-19.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-20.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-20.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-21.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-21.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.633" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-22.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-22.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-23.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-23.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-24.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-24.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-25.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-25.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-26.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-26.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-27.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-27.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-28.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-28.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-29.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-29.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-30.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-30.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.562" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-31.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-31.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.667" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-32.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-32.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-33.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-33.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-34.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-34.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.379" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-35.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-35.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.738" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-38.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-38.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-39.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-39.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-40.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-40.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-41.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-41.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-42.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-42.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-43.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-43.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.502" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-44.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-44.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-45.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-45.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.666" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-46.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-46.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-47.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-47.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-48.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-48.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-49.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-49.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-50.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-50.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-51.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-51.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-52.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-52.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-53.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-53.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-54.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-54.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-55.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-55.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-56.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-56.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-57.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-57.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-58.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-58.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-59.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-59.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-60.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-60.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-61.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-61.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-62.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-62.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-63.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-63.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-64.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-64.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:1.333" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-65.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-65.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-66.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-66.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-67.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-67.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button>
+      <button data-full="assets/gallery/full/gallery-68.jpg" aria-label="Open photo">
+        <img src="assets/gallery/thumbs/gallery-68.jpg" alt="Phu at hackathons, demos and events" style="aspect-ratio:0.75" loading="lazy"></button></div>
+  </section>
+  <section id="entrepreneurs" data-page="Entrepreneurs" hidden>
+    <div class="foam band black"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>Entrepreneurs</h1></div></div>
+    <div class="story"><div>
+        <h2>VoiceBridge / Nova AI</h2>
+        <p class="who">Co-founder</p></div>
+      <p>It began as a hackathon project to help people control a computer by voice. It grew into Nova AI, a desktop agent used by 50 people.</p>
+      <ul>
+        <li>
+          <h3>1st place</h3>
+          <p>USC AI Hackathon</p></li>
+        <li>
+          <h3>Best Use of Backboard.io</h3>
+          <p>Major League Hacking, at Hacktech, Caltech</p></li>
+        <li>
+          <h3>Finalist, $5,000</h3>
+          <p>Sunstone Innovation Challenge. One of 4 teams chosen to pitch from more than 40 startups</p></li></ul></div>
+    <div class="set" data-photos>
+      <button data-full="assets/img/sunstone-3.jpg" aria-label="Open photo">
+        <img src="assets/img/sunstone-3.jpg" alt="Two founders holding the $5,000 Sunstone check" style="aspect-ratio:1.5" loading="lazy"></button>
+      <button data-full="assets/img/sunstone-1.jpg" aria-label="Open photo">
+        <img src="assets/img/sunstone-1.jpg" alt="On stage with the Sunstone judges" style="aspect-ratio:1.5" loading="lazy"></button>
+      <button data-full="assets/img/sunstone-4.jpg" aria-label="Open photo">
+        <img src="assets/img/sunstone-4.jpg" alt="All the winning teams on the pyramid steps" style="aspect-ratio:1.5" loading="lazy"></button>
+      <button data-full="assets/img/sunstone-5.jpg" aria-label="Open photo">
+        <img src="assets/img/sunstone-5.jpg" alt="The team with the check at the Walter Pyramid" style="aspect-ratio:1.5" loading="lazy"></button>
+      <button data-full="assets/img/sunstone-2.jpg" aria-label="Open photo">
+        <img src="assets/img/sunstone-2.jpg" alt="Celebrating on the steps of the Walter Pyramid" style="aspect-ratio:1.5" loading="lazy"></button></div>
+    <div class="foam next"><canvas aria-hidden="true"></canvas><div data-flat style="width:fit-content">
+        <h2 style="font-size:var(--big);max-width:11em">Building Bartr, coming soon in 2027.</h2>
+        <p>A clothing exchange for college students. Sell, swap, borrow, or give away clothes with other verified students, and meet on campus.</p></div></div>
+  </section>
+  <section id="spirit" data-page="My spirit" hidden>
+    <div class="foam band black"><canvas aria-hidden="true"></canvas><div data-flat>
+        <h1>My spirit</h1>
+        <p>Founder. Builder. In the gym for four years. This is the board I look at when it gets hard.</p>
+        <div class="links"><a href="https://www.pinterest.com/quachphuwork/house/" target="_blank" rel="noopener">View the board on Pinterest</a></div></div></div>
+    <div class="board"></div>
+  </section>
+</main>
+<script src="assets/site.js"></script>
+</body>
 </html>
