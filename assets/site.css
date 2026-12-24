@@ -40,7 +40,8 @@ nav a:last-child { margin-right: -16px; }
 
 /* Introduction */
 .hero { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 60px); padding: 0 var(--pad); }
-.hero img { width: min(58vw, 860px); height: 100%; min-height: 300px; max-height: calc(100svh - 372px); object-position: 50% 80%; justify-self: end; margin-right: calc(var(--pad) * -1); }
+/* Width follows height, so the whole sign stays in view at any window size or zoom */
+.hero img { --h: max(300px, 100svh - 250px - min(5.7vw, 6rem)); width: min(58vw, 860px, var(--h) * 1.35); height: 100%; min-height: 300px; max-height: min(var(--h), 70vw); align-self: end; object-position: 50% 80%; justify-self: end; margin-right: calc(var(--pad) * -1); }
 .hero .say { padding-block: 32px 40px; margin-right: calc(var(--pad) * -1); }
 .hero h1 { white-space: nowrap; font-size: min(5.7vw, 6rem); }
 .say p { font-size: var(--sub); line-height: 1.4; font-weight: 600; margin-top: 16px; }
